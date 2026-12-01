@@ -68,7 +68,46 @@ describe('the mapping', () => {
   });
 });
 
-describe('Plan 3: every old booking page canonicalises to its new site service page', () => {
+/** The 15 active /service/ records in production (GET /api/services, 27 Nov 2026). */
+const ACTIVE_SLUGS = [
+  ...Object.keys(EXPECTED),
+  'annual-maintenance-package', 'exterior-detailing-hard-water-new', 'headlight-restoration-both',
+  'interior-detailing-service', 'premium-car-wash-special', 'windshield-glass-coating-new', 'windshield-glass-polishing',
+];
+
+describe('while the new site is not live', () => {
+  test('the flag defaults to false', () => {
+    assert.equal(m.NEW_SITE_LIVE, false);
+  });
+
+  test('the old booking pages are index,follow', () => {
+    assert.equal(m.OLD_BOOKING_PAGE_ROBOTS, 'index,follow');
+  });
+
+  test('15 active pages: the eight consolidated name their campaign page, the other seven themselves', () => {
+    assert.equal(new Set(ACTIVE_SLUGS).size, 15);
+    for (const slug of ACTIVE_SLUGS) {
+      const want = EXPECTED[slug] ?? `/service/${slug}`;
+      assert.equal(m.serviceCanonicalPath(slug), want, slug);
+      assert.equal(m.canonicalPathFor(`/service/${slug}`), want, slug);
+    }
+  });
+
+  test('schema url is the booking page itself, including for consolidated records', async () => {
+    const out = path.join(repoRoot, 'node_modules', '.cache', 'service-seo-canonical.mjs');
+    await esbuild.build({
+      entryPoints: [path.join(repoRoot, 'packages', 'content', 'src', 'service-seo.ts')],
+      bundle: true, format: 'esm', platform: 'node', outfile: out, logLevel: 'silent',
+    });
+    const seo = await import(pathToFileURL(out).href + '?t=' + Date.now());
+    for (const slug of ACTIVE_SLUGS) {
+      const schemas = seo.serviceStructuredData({ slug, title: slug, description: 'd' }, { origin: 'https://p91carcare.com' });
+      assert.equal(schemas.find((s) => s['@type'] === 'Service').url, `https://p91carcare.com/service/${slug}`, slug);
+    }
+  });
+});
+
+describe('Plan 3 (after cutover): every old booking page maps to its new site service page', () => {
   // The Book-online map of the new site (site/booking-links.ts), inverted to the family page.
   const NEW_CANONICAL = {
     'ppf-hatchback': '/services/paint-protection-film',
@@ -88,18 +127,15 @@ describe('Plan 3: every old booking page canonicalises to its new site service p
     'premium-car-wash-special': '/services/car-wash',
   };
 
-  test('each active booking slug -> its new page, for serviceCanonicalPath and canonicalPathFor', () => {
-    for (const [slug, target] of Object.entries(NEW_CANONICAL)) {
-      assert.equal(m.serviceCanonicalPath(slug), target, slug);
-      assert.equal(m.canonicalPathFor(`/service/${slug}`), target, slug);
-    }
+  test('each active booking slug -> its new page', () => {
+    for (const [slug, target] of Object.entries(NEW_CANONICAL)) assert.equal(m.newSiteCanonicalPath(slug), target, slug);
   });
 
   test('a slug with no new page of its own points at the /services hub, never at a /service/ URL', () => {
-    for (const slug of ['car-polishing', 'partial-ppf-suv', 'constructor']) assert.equal(m.serviceCanonicalPath(slug), '/services', slug);
+    for (const slug of ['car-polishing', 'partial-ppf-suv', 'constructor']) assert.equal(m.newSiteCanonicalPath(slug), '/services', slug);
   });
 
-  test('every target is a live page of the new site, and booking it books the same record (except glass polishing)', async () => {
+  test('every target is a registered page of the new site, and booking it books the same record (except glass polishing)', async () => {
     const { PAGES } = await import('../packages/content/src/site/registry.ts');
     const { bookingFor } = await import('../packages/content/src/site/booking-links.ts');
     const live = new Set(PAGES.map((p) => p.path));
@@ -109,10 +145,6 @@ describe('Plan 3: every old booking page canonicalises to its new site service p
       assert.equal(bookingFor(target).href, `/service/${slug}`, `${target} books ${slug}`);
     }
     assert.equal(bookingFor('/services/paint-protection-film').href, '/service/ppf-hatchback');
-  });
-
-  test('the old booking pages are noindex,follow', () => {
-    assert.equal(m.OLD_BOOKING_PAGE_ROBOTS, 'noindex,follow');
   });
 
   test('non-service routes are their own canonical', () => {
@@ -131,9 +163,9 @@ describe('every emitter uses the shared module', () => {
     assert.doesNotMatch(vite, /const canonical = `\$\{origin\}\/service\/\$\{service\.slug\}`/, 'the old self-canonical is gone');
     // og:url is emitted from the same variable, so it follows the canonical.
     assert.match(vite, /og:url" content="\$\{esc\(canonical\)\}"/);
-    // Plan 3: noindex,follow from the shared constant; the old index,follow is gone.
+    // Robots comes from the shared constant, never a literal.
     assert.match(vite, /<meta name="robots" content="\$\{OLD_BOOKING_PAGE_ROBOTS\}" \/>/);
-    assert.doesNotMatch(vite, /<meta name="robots" content="index,follow" \/>/);
+    assert.doesNotMatch(vite, /<meta name="robots" content="(no)?index,follow" \/>/);
   });
 
   test('prerender (scripts/prerender.mjs) routes canonicals through canonicalPathFor', () => {
@@ -147,7 +179,7 @@ describe('every emitter uses the shared module', () => {
     const page = read('apps/admin/src/pages/service-landing.tsx');
     assert.match(page, /canonicalPath: serviceCanonicalPath\(service\.slug\)/);
     assert.doesNotMatch(page, /canonicalPath: `\/service\/\$\{service\.slug\}`/);
-    assert.match(page, /robots: OLD_BOOKING_PAGE_ROBOTS/, 'client head is noindex too, so hydration agrees with the server');
+    assert.match(page, /robots: OLD_BOOKING_PAGE_ROBOTS/, 'client head uses the same robots value, so hydration agrees with the server');
   });
 
   test('client hook sets robots and restores the previous value on unmount', () => {

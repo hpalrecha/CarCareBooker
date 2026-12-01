@@ -10,7 +10,7 @@
  * choosing none. Each group now names ONE canonical: the campaign page, which is already
  * the sitemap's declared destination for that transactional intent.
  *
- * The /service/ pages themselves are NOT redirected and NOT noindexed — ads, the booking
+ * While NEW_SITE_LIVE is false, the /service/ pages are NOT redirected and NOT noindexed — ads, the booking
  * flow and internal links keep working exactly as before. Only <link rel="canonical"> and
  * og:url change, and the consolidated URLs leave the sitemap (a sitemap lists canonical
  * URLs only).
@@ -24,8 +24,8 @@
  * Every slug not listed here keeps its self-canonical. Deliberately NOT listed:
  * premium-car-wash-special (kept as its own page on purpose).
  *
- * Since Plan 3 (cutover) this map only drives the OLD site's hub option links and the old API
- * sitemap; the /service/<slug> canonical itself is serviceCanonicalPath() below (new site pages).
+ * Plan 3 (cutover) changes the /service/<slug> robots and canonical, but only once the new site
+ * is actually serving: see NEW_SITE_LIVE below.
  */
 import { remapPath } from "./site/link-map.ts";
 
@@ -43,7 +43,7 @@ export const CANONICAL_OVERRIDES: Readonly<Record<string, string>> = Object.free
 
 /**
  * True when /service/<slug> is one of the eight records consolidated onto an old campaign page.
- * The old API sitemap leaves these out (Plan 3: the API sitemap stays as it is; after cutover nginx
+ * The old API sitemap leaves these out (it does not depend on NEW_SITE_LIVE; after cutover nginx
  * serves /sitemap.xml from the new site, so the API copy goes unused).
  */
 export function isConsolidatedServiceSlug(slug: string): boolean {
@@ -59,18 +59,36 @@ export function consolidatedTargetPath(slug: string): string {
 }
 
 /**
- * Plan 3 Task 3 (cutover, 26 Nov 2026): the old booking pages /service/<slug> stay live (online
- * booking and payment, until Plan 2c) but stop competing in search. Every one is noindex,follow and
- * names the NEW site page for its service as canonical, from the same table the new site uses for
- * links (site/link-map.ts; its /service/* rows are the Book-online map of site/booking-links.ts
- * inverted to the family page). A record with no page of its own on the new site points at /services.
+ * Whether nginx serves the new site (apps/web) on p91carcare.com. Deploying this code does not
+ * switch the site: that is a separate manual step (docs/superpowers/plans/plan-3-cutover-runbook.md).
+ * The 26 Nov 2026 cutover SEO change reached production without that step, so every
+ * /service/<slug> was noindex with a canonical that answered 404.
+ *
+ * Set true only after the new URLs answer 200 in production. Set it back to false if nginx is
+ * rolled back to the old site.
  */
-export const OLD_BOOKING_PAGE_ROBOTS = "noindex,follow";
+export const NEW_SITE_LIVE: boolean = false;
 
-/** Root-relative canonical path for /service/<slug>: always a page of the new site. */
-export function serviceCanonicalPath(slug: string): string {
+/**
+ * Plan 3 Task 3: after cutover the old booking pages /service/<slug> stay live (online booking and
+ * payment, until Plan 2c) but stop competing in search. Until then they are indexable.
+ */
+export const OLD_BOOKING_PAGE_ROBOTS: string = NEW_SITE_LIVE ? "noindex,follow" : "index,follow";
+
+/**
+ * The NEW site page that /service/<slug> names as canonical after cutover, from the same table the
+ * new site uses for links (site/link-map.ts; its /service/* rows are the Book-online map of
+ * site/booking-links.ts inverted to the family page). A record with no page of its own on the new
+ * site points at /services.
+ */
+export function newSiteCanonicalPath(slug: string): string {
   const to = remapPath(`/service/${slug}`);
   return to.startsWith("/service/") ? "/services" : to;
+}
+
+/** Root-relative canonical path for /service/<slug> on the site that is live now. */
+export function serviceCanonicalPath(slug: string): string {
+  return NEW_SITE_LIVE ? newSiteCanonicalPath(slug) : consolidatedTargetPath(slug);
 }
 
 /**
