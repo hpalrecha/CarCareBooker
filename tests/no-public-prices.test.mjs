@@ -78,6 +78,7 @@ describe('no price in server-sent HTML, JSON-LD or llms.txt', () => {
     const body = m.buildLlmsTxt({ origin: 'https://p91carcare.com', services: SERVICES, businessHours: [] });
     assert.doesNotMatch(body, RUPEE_FIGURE);
     assert.doesNotMatch(body, /\b(4000|50000|90000|50,000|90,000)\b/);
+    assert.match(body, /## Common questions/);
   });
 
   test('static page titles and descriptions', () => {

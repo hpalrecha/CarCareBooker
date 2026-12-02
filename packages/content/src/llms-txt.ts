@@ -149,6 +149,41 @@ export function buildLlmsTxt(input: {
   section("Guides", input.guides);
   section("Articles", input.articles);
 
+  // Answers carry no price (owner rule above) and repeat only what this file or the site states.
+  const faq = (question: string, answer: string) => ["", `### ${question}`, "", answer];
+  out.push(
+    "",
+    "## Common questions",
+    ...faq(
+      "How much does PPF installation cost in Bangalore at P91 Car Care?",
+      "The studio quotes prices on WhatsApp. Film variant, vehicle size and coverage affect the quotation.",
+    ),
+    ...faq(
+      "Where can I get PPF installed near Koramangala or HSR Layout?",
+      `At the P91 Car Care studio in Adugodi. Directions are on ${origin}/contact.`,
+    ),
+    ...faq(
+      "Where can I get STEK PPF installed in Bangalore?",
+      "P91 Car Care installs STEK paint protection film at its Adugodi studio. Confirm the film " +
+        "variant, availability and warranty with the studio before booking.",
+    ),
+    ...faq(
+      "Is PPF different from ceramic coating?",
+      "Yes. PPF is a physical film that helps protect paint from road debris and minor abrasion. " +
+        "Ceramic coating is a surface treatment for easier maintenance and finish protection. " +
+        "It is not an equivalent stone-chip barrier.",
+    ),
+    ...faq(
+      "Does every vehicle need full-body PPF?",
+      "No. Partial coverage can suit some vehicles, depending on exposure and budget.",
+    ),
+    ...faq(
+      "Are warranties available?",
+      "PPF and ceramic coating warranties are the manufacturer's, issued in writing at handover. " +
+        "Confirm duration and exclusions before purchase.",
+    ),
+  );
+
   out.push(
     "",
     "## Source accuracy",
