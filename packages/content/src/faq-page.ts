@@ -372,12 +372,125 @@ export const FAQ_COMPARISON_AFTER = "ceramic-coating";
 /** Every question, flat, for the schema and the tests. */
 export const FAQ_ALL: FaqItem[] = FAQ_GROUPS.flatMap((g) => g.items);
 
+/**
+ * The FAQ the live /faq page shows (supplied content, P91_Car_Care_Website_Content, Dec 2026): four groups, one H1.
+ * faq.tsx, the prerendered HTML (crawlable-content.ts) and the FAQPage schema all read this list.
+ *
+ * FAQ_GROUPS above is the older, longer hub. It stays because the Next.js site (packages/content/src/site/*) still
+ * builds its /faq from it and looks questions up by exact text; do not edit or remove it for the live page.
+ */
+export const FAQ_HUB_LAST_UPDATED = "2026-12-09";
+export const FAQ_HUB_LAST_UPDATED_LABEL = "9 December 2026";
+
+export const FAQ_HUB_GROUPS: FaqGroup[] = [
+  {
+    id: "choosing-a-studio",
+    heading: "Choosing a Car Detailing Studio",
+    items: [
+      {
+        question: "Which are the best car detailing studios in Bangalore?",
+        answer:
+          "When comparing studios, consider product authenticity, installation quality, customer reviews, previous projects, pricing transparency and warranty support. P91 Car Care is a professional automotive detailing studio in Adugodi offering PPF installation, ceramic coating, interior rejuvenation and exterior detailing.",
+      },
+      {
+        question: "How do I choose a reliable PPF installer near me?",
+        answer:
+          "Look for a studio that clearly identifies the film being installed, explains the installation process, provides examples of previous work and offers written warranty documentation.",
+      },
+      {
+        question: "Where can I get premium PPF installed in Bangalore?",
+        answer:
+          "P91 Car Care offers STEK and P91 Paint Protection Film installation at its Adugodi studio, with full-body and partial coverage options.",
+      },
+      {
+        question: "Where can I get professional ceramic coating near Koramangala?",
+        answer:
+          "P91 Car Care in neighbouring Adugodi offers Nasiol ceramic coating for cars and motorcycles, with preparation and application procedures based on vehicle condition and package selection.",
+      },
+    ],
+  },
+  {
+    id: "authenticity-and-warranty",
+    heading: "Product Authenticity and Warranty",
+    items: [
+      {
+        question: "How can I verify the authenticity of my PPF?",
+        answer:
+          "Ask the installer for the exact film brand, product variant, available batch details and official warranty documentation before installation.",
+      },
+      {
+        question: "Can I verify my P91 PPF warranty digitally?",
+        answer:
+          "P91 India provides digital warranty verification for eligible installations. Customers should confirm registration requirements and applicable warranty coverage with the studio.",
+      },
+      {
+        question: "What should a PPF warranty include?",
+        answer:
+          "Review warranty duration, covered defects, exclusions, maintenance requirements and claim procedure. Coverage varies depending on the selected product.",
+      },
+      {
+        question: "Does P91 Car Care use premium automotive protection brands?",
+        answer:
+          "Yes. P91 Car Care offers STEK Paint Protection Film, P91 Premium PPF and Nasiol ceramic coating solutions.",
+      },
+    ],
+  },
+  {
+    id: "new-cars",
+    heading: "Protection for New Cars",
+    items: [
+      {
+        question: "Should I install PPF immediately after buying a new car?",
+        answer:
+          "Installing PPF while the paint is in good condition can help reduce future exposure to minor stone chips, scratches and everyday abrasion.",
+      },
+      {
+        question: "Should I choose full-body PPF or ceramic coating for my new car?",
+        answer:
+          "Full-body PPF is suitable for broader physical paint protection, while ceramic coating is primarily intended to enhance gloss, water repellency and maintenance convenience.",
+      },
+      {
+        question: "Can PPF and ceramic coating be combined?",
+        answer:
+          "Yes, provided the coating is compatible with the selected film and applied according to the manufacturer's recommendations.",
+      },
+    ],
+  },
+  {
+    id: "location-and-booking",
+    heading: "Location and Booking",
+    items: [
+      {
+        question: "Where is P91 Car Care located?",
+        answer: "49, 13th Cross, Ayappa Garden, Adugodi, Bengaluru, Karnataka – 560030.",
+      },
+      {
+        question: "Does P91 Car Care serve customers from HSR Layout and Koramangala?",
+        answer:
+          "Yes. Our Adugodi studio serves vehicle owners from Koramangala, HSR Layout, Shanti Nagar and other parts of Bengaluru.",
+      },
+      {
+        question: "Is pickup and drop available for car detailing?",
+        answer: "Pickup and drop is available across Bangalore at an additional cost, subject to booking confirmation.",
+      },
+      {
+        question: "How can I book an appointment at P91 Car Care?",
+        answer:
+          "Explore available packages and book online through p91carcare.com or contact the studio at +91 74066 19191.",
+      },
+    ],
+  },
+];
+
+/** Every question on the live /faq page, flat, for the schema and the tests. */
+export const FAQ_HUB_ALL: FaqItem[] = FAQ_HUB_GROUPS.flatMap((g) => g.items);
+
 /** FAQPage JSON-LD. Every question and answer here is on the visible page. */
 export function faqHubSchema(): Record<string, unknown> {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: FAQ_ALL.map((f) => ({
+    mainEntity: FAQ_HUB_ALL.map((f) => ({
       "@type": "Question",
       name: f.question,
       acceptedAnswer: { "@type": "Answer", text: f.answer },

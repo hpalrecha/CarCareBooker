@@ -44,6 +44,7 @@
 
 import { BLOG_POSTS, type BlogPost } from "./blog-posts";
 import { type Carousel, PPF_VS_CERAMIC, PPF_COVERAGE } from "./carousels";
+import type { SeoPageSection, SeoPageCta, SeoPageFaq } from "./seo-pages";
 
 export type LandingVehicle = "car" | "bike";
 
@@ -132,6 +133,19 @@ export interface LandingPage {
 
   /** Suppress the duration line — see the header note on corrupt PPF data. */
   hideDuration?: boolean;
+
+  /**
+   * Written sections shown below the package block (supplied content, Dec 2026). Rendered by
+   * components/guide-sections.tsx and baked into the server HTML by landingPageContent().
+   */
+  contentSections?: SeoPageSection[];
+  /**
+   * Questions written for this page. When set they REPLACE the catalogue row's FAQ on the page, in the server HTML and
+   * in the FAQPage schema, so the three cannot disagree.
+   */
+  contentFaqs?: SeoPageFaq[];
+  /** Closing call to action, after the FAQ. */
+  closingCta?: SeoPageCta;
 
   /**
    * Show the Basic and Premium package comparison (components/ppf-packages.tsx) and bake the same block
@@ -316,15 +330,15 @@ export const LANDING_PAGES: LandingPage[] = [
     vehicle: "car",
     // Targets the PRICE/package intent deliberately, so it does not compete head-on with
     // /services/paint-protection-film-bangalore, which serves the informational intent.
-    title: "Car PPF Price in Bangalore — Hatchback, Sedan, SUV | P91",
+    title: "PPF Installation Cost in Bangalore | Car PPF Price | P91",
     description:
-      "Paint protection film for cars in Adugodi, Bangalore. Pick your body type for the " +
-      "exact package and live price, then book your appointment online.",
+      "Compare PPF installation costs in Bangalore for hatchbacks, sedans and SUVs. " +
+      "Explore P91 Basic and Premium full-body PPF packages with warranty options.",
     eyebrow: "Paint protection film · Cars",
-    h1: "Paint Protection Film for Your Car",
+    h1: "PPF Installation Cost in Bangalore",
     lede:
-      "A clear urethane film fitted over your paint, so stone chips, grit and washing marks land " +
-      "on the film instead of the panel underneath.",
+      "Explore professional Paint Protection Film packages for hatchbacks, sedans and SUVs at P91 Car Care, Adugodi. " +
+      "Choose from Basic and Premium PPF packages based on your vehicle type, protection requirements and preferred warranty option.",
     // Hatchback opens the page: it is the lowest entry price of the three, so the first
     // figure an ad visitor sees is the most accessible one rather than the largest.
     defaultCategoryKey: "hatchback",
@@ -402,6 +416,99 @@ export const LANDING_PAGES: LandingPage[] = [
     ],
     // Full PPF rows carry 2 / 3 / 4 in a MINUTES column. Suppressed until corrected.
     hideDuration: true,
+    contentSections: [
+      {
+        heading: "How Much Does PPF Cost in Bangalore?",
+        paragraphs: [
+          "The cost of PPF installation depends on vehicle size and body type, selected film, full-body or partial coverage, paint condition and preparation requirements, and applicable warranty and package inclusions.",
+          "Select your vehicle type to view package details and availability.",
+        ],
+      },
+      {
+        heading: "P91 PPF Packages",
+        subsections: [
+          {
+            heading: "Basic PPF – 5-Year Warranty Option",
+            body: "Designed for everyday vehicle paint protection.",
+            bullets: [
+              "Full-body PPF coverage.",
+              "Stone-chip protection.",
+              "UV protection.",
+              "Hydrophobic surface properties.",
+              "Applicable 5-year warranty terms.",
+            ],
+            note: "Available for hatchbacks, sedans and SUVs.",
+          },
+          {
+            heading: "Premium PPF – 7-Year Warranty Option",
+            body: "Designed for customers seeking enhanced paint protection and a glossier finish compared with the Basic tier.",
+            bullets: [
+              "Premium-grade full-body PPF.",
+              "Enhanced resistance to minor scratches and stone chips.",
+              "UV protection.",
+              "Hydrophobic surface properties.",
+              "Applicable 7-year warranty terms.",
+            ],
+            note: "Available for hatchbacks, sedans and SUVs.",
+          },
+        ],
+      },
+      {
+        heading: "Basic vs Premium PPF",
+        paragraphs: [
+          "Both tiers offer full-body coverage for hatchbacks, sedans and SUVs. Basic offers everyday protection, gloss finish and a 5-year warranty option; Premium offers enhanced protection, enhanced gloss and a 7-year warranty option. Warranty coverage and exclusions are subject to official product terms.",
+        ],
+      },
+      {
+        heading: "PPF Cost by Vehicle Type",
+        subsections: [
+          { heading: "Hatchback PPF Packages", body: "Suitable for vehicles such as Maruti Suzuki Swift, Hyundai i20, Baleno and Tata Altroz." },
+          { heading: "Sedan PPF Packages", body: "Suitable for vehicles such as Honda City, Hyundai Verna, Volkswagen Virtus and Maruti Suzuki Ciaz." },
+          { heading: "SUV PPF Packages", body: "Suitable for vehicles such as Hyundai Creta, Kia Seltos, Mahindra XUV700 and Toyota Fortuner." },
+        ],
+        closing: ["Select the relevant vehicle category to explore package details."],
+      },
+      {
+        heading: "What Should You Check Before Comparing PPF Prices?",
+        paragraphs: [
+          "The lowest quotation may not always offer the same film quality, coverage or warranty support as another package. Compare the exact film variant, installation coverage, product specifications, surface preparation requirements and warranty documentation.",
+        ],
+        links: [{ label: "PPF: the full guide", href: "/services/paint-protection-film-bangalore" }],
+      },
+    ],
+    contentFaqs: [
+      {
+        question: "How much does full-body PPF cost in Bangalore?",
+        answer:
+          "Full-body PPF pricing varies depending on vehicle category and selected film. P91 Car Care provides separate Basic and Premium packages for hatchbacks, sedans and SUVs.",
+      },
+      {
+        question: "Why does PPF cost more for SUVs?",
+        answer: "Larger vehicles generally require more film material and may involve additional installation work because of panel sizes and body design.",
+      },
+      {
+        question: "Is Premium PPF worth the additional cost?",
+        answer:
+          "Premium PPF may be suitable for customers who prefer enhanced scratch and stone-chip resistance, a glossier finish and a longer applicable warranty period.",
+      },
+      {
+        question: "Is partial PPF more affordable than full-body PPF?",
+        answer: "Partial coverage generally requires less film and installation work. Request a vehicle-specific quotation for selected panel protection.",
+      },
+      {
+        question: "How long does PPF installation take?",
+        answer: "Our listed full-body packages generally require approximately two to three days, depending on the vehicle and installation requirements.",
+      },
+    ],
+    closingCta: {
+      heading: "Get the Right PPF Package for Your Car",
+      paragraphs: ["Visit P91 Car Care in Adugodi, Bangalore, to compare film options and discuss your vehicle's protection requirements."],
+      buttons: [
+        { label: "Select Your Vehicle", href: "#main" },
+        { label: "View Package Details", href: "#main" },
+        { label: "Book Installation", href: "#main" },
+      ],
+    },
     preferredPostSlugs: ["ppf-vs-ceramic-coating-bangalore"],
     related: [
       { label: "PPF: the full guide", href: "/services/paint-protection-film-bangalore" },

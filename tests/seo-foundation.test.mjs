@@ -299,9 +299,11 @@ describe('schema', () => {
     assert.doesNotMatch(answers, /₹|Rs\.?\s?\d|\d+\s*(hours?|hrs?|days?)/i);
   });
 
+  // HOME_ABOUT_H2 is no longer checked: the supplied homepage content (Dec 2026) sets it to "Complete Car Care. Under One
+  // Roof."; the two target phrases are carried by the page title, the h1 and the FAQ heading instead.
   test('homepage H2s carry both target phrases', () => {
     const faq = read('packages/content/src/home-faq.ts');
-    for (const name of ['HOME_ABOUT_H2', 'HOME_FAQ_HEADING']) {
+    for (const name of ['HOME_FAQ_HEADING']) {
       const m = faq.match(new RegExp('export const ' + name + ' = "([^"]+)"'));
       assert.ok(m, name + ' exists');
       assert.match(m[1], /ceramic coating/i);

@@ -20,6 +20,11 @@ import {
   formatPostDate,
   BLOG_INDEX_TITLE,
   BLOG_INDEX_DESCRIPTION,
+  BLOG_INDEX_H1,
+  BLOG_INDEX_INTRO,
+  BLOG_INDEX_TOPICS_HEADING,
+  BLOG_INDEX_TOPICS,
+  BLOG_INDEX_CLOSING,
   postsInCategory,
   postsNewestFirst,
   type BlogPost,
@@ -129,13 +134,13 @@ export default function BlogIndex() {
           {/* Exactly one h1 per page, and it changes with the listing so a category page
               is not a duplicate of /blog with different cards. */}
           <h1 data-testid="text-blog-title">
-            {category ? `${category} guides` : "Guides from the studio"}
+            {category ? `${category} guides` : BLOG_INDEX_H1}
           </h1>
-          <p>
-            {category
-              ? `Everything we have written on ${category.toLowerCase()}, for Bangalore conditions.`
-              : "Straight answers to what customers ask us most, written for Bangalore traffic, water and weather."}
-          </p>
+          {category ? (
+            <p>{`Everything we have written on ${category.toLowerCase()}, for Bangalore conditions.`}</p>
+          ) : (
+            BLOG_INDEX_INTRO.map((t) => <p key={t}>{t}</p>)
+          )}
         </header>
 
         {/* A real <nav>: every category is a URL. */}
@@ -245,6 +250,19 @@ export default function BlogIndex() {
               <Link href="/blog">Browse everything</Link>.
             </p>
           )
+        )}
+
+        {!category && (
+          <section className="ed-topics" data-testid="section-blog-topics">
+            <h2>{BLOG_INDEX_TOPICS_HEADING}</h2>
+            {BLOG_INDEX_TOPICS.map((t) => (
+              <div key={t.heading}>
+                <h3>{t.heading}</h3>
+                <p>{t.body}</p>
+              </div>
+            ))}
+            <p>{BLOG_INDEX_CLOSING}</p>
+          </section>
         )}
       </div>
       <VisitStudio id={"visit"} />

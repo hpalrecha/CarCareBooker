@@ -7,7 +7,7 @@ import SiteFooter from "@/components/redesign/site-footer";
 import { ImageWithFallback } from "@/components/image-with-fallback";
 import { useSeoMeta } from "@/hooks/use-seo-meta";
 import { localBusinessSchema } from "@p91/content/local-business";
-import { HOME_SEO } from "@p91/content/static-seo";
+import { HOME_SEO, HOME_HERO_SECOND } from "@p91/content/static-seo";
 import { HOME_FAQS, HOME_FAQ_HEADING, HOME_ABOUT_H2, homeFaqSchema } from "@p91/content/home-faq";
 import { resolveServiceImage, formatINR, type ServiceRecord } from "@p91/content/canonical-services";
 import { useBookingOffer } from "@/hooks/use-booking-offer";
@@ -69,6 +69,50 @@ const BRAND_LOOK: Record<string, { src: string; kind: string }> = {
   nasiol: { src: "/attached_assets/gallery/p91-ceramic-gloss-wipe.webp", kind: "Nano-ceramic coating" },
   "p91-premium-ppf": { src: "/attached_assets/gallery/p91-lux-mg-comet-ev.webp", kind: "Our own PPF line" },
 };
+
+/** The five service rows in "Our Car Protection and Detailing Services" (supplied content). */
+const HOME_SERVICE_ROWS = [
+  {
+    id: "ppf",
+    href: "/services/paint-protection-film-bangalore",
+    name: "Paint Protection Film (PPF)",
+    body: "Protect your vehicle against minor scratches, stone chips and everyday surface abrasion with STEK and P91 Paint Protection Film. Explore full-body and partial protection options based on your vehicle and driving requirements.",
+  },
+  {
+    id: "ceramic",
+    href: "/services/ceramic-coating-bangalore",
+    name: "Ceramic Coating",
+    body: "Enhance your vehicle's gloss, water repellency and ease of maintenance with professional Nasiol ceramic coating solutions.",
+  },
+  {
+    id: "interior",
+    href: "/services/interior-detailing-bangalore",
+    name: "Interior Detailing",
+    body: "Refresh your vehicle's cabin with professional interior cleaning and rejuvenation treatments.",
+  },
+  {
+    id: "detailing",
+    href: "/service/exterior-detailing-hard-water-new",
+    name: "Exterior Detailing",
+    body: "Restore your vehicle's appearance with paint care, polishing and surface restoration treatments based on its condition.",
+  },
+  {
+    id: "glass",
+    href: "/services/glass-sun-control-film-bangalore",
+    name: "Glass and Windshield Care",
+    body: "Explore windshield polishing, glass coatings and automotive sun-control solutions, subject to applicable vehicle regulations.",
+  },
+] as const;
+
+/** "Why Choose P91 Car Care?" (supplied content). */
+const HOME_WHY_POINTS = [
+  "Established automotive protection brands, including STEK, Nasiol and P91 Premium PPF.",
+  "Professional surface preparation and installation procedures.",
+  "Transparent, vehicle-specific package options.",
+  "Written warranty terms for PPF and ceramic coating installations.",
+  "Previous installation projects available for customers to explore.",
+  "Convenient studio location in Adugodi, Bangalore.",
+] as const;
 
 export default function Home() {
   const { data: services } = useQuery<ServiceRecord[]>({
@@ -363,21 +407,23 @@ export default function Home() {
         <div className="wrap copy">
           <span className="eyebrow">Detailing Studio · Adugodi</span>
           <h1 className="hero-solid">
-            P91 Car Care | Best Car Detailing, PPF &amp; Ceramic Coating in Bangalore
+            Professional Car Detailing, PPF &amp; Ceramic Coating in Bangalore
           </h1>
           <p className="lede">
-            Ceramic coating, paint protection film and full interior work, done properly.
-            Written warranty terms come with every job, and you can book online in under a minute.
+            Your car deserves protection that goes beyond appearance. At P91 Car Care, we provide professional
+            paint protection film installation, ceramic coating, interior rejuvenation and exterior detailing
+            to help protect, restore and maintain your vehicle.
           </p>
+          <p className="lede">{HOME_HERO_SECOND}</p>
           {/* One primary action. On phones it is the sticky "Get Free Estimate" bar
               (mobile-estimate-bar.tsx), so this button shows from 768px up only. Everything
               else is a quiet text link. */}
           <div className="hero-cta">
             <button type="button" className="cta-lg hero-estimate" onClick={() => setEstimateOpen(true)} data-testid="button-hero-estimate">
-              Get Free Estimate
+              Get a Quote
             </button>
             <p className="hero-secondary">
-              <Link href="/services" data-testid="link-hero-book">Book a slot</Link>
+              <Link href="/services" data-testid="link-hero-book">Explore Services</Link>
               <a
                 href="https://wa.me/917406619191?text=Hi%20P91%20Car%20Care%2C%20I%27d%20like%20to%20know%20more%20about%20your%20detailing%20services."
                 target="_blank"
@@ -434,9 +480,13 @@ export default function Home() {
               <p className="ed-label" data-reveal>01 / About P91</p>
               <h2 className="ed-title" data-reveal>{HOME_ABOUT_H2}</h2>
               <p className="ed-lede" data-reveal>
-                P91 Car Care is a car detailing, ceramic coating and paint protection film
-                studio in Adugodi, Bangalore. Every coating and PPF job comes with written warranty
-                terms provided at handover.
+                Bangalore's traffic, road debris, dust, hard water and changing weather can gradually affect
+                your vehicle's paint and appearance. Choosing the right protection and maintenance solutions
+                can help preserve its finish.
+              </p>
+              <p className="ed-lede" data-reveal>
+                P91 Car Care brings together professional workmanship, established automotive protection
+                products and transparent warranty information to help customers make informed decisions.
               </p>
               <dl className="ed-specs" data-reveal>
                 <div><dt>Studio</dt><dd>Adugodi, Bangalore</dd></div>
@@ -479,25 +529,21 @@ export default function Home() {
           <div className="ed-care-grid">
             <div className="ed-care-copy">
               <p className="ed-label" data-reveal>02 / What we do</p>
-              <h2 className="ed-title" data-reveal>Protection. Finish. Care.</h2>
-              <ul className="ed-services" data-reveal>
-                {[
-                  { href: "/services/paint-protection-film-bangalore", idx: "01", name: "PPF", id: "ppf" },
-                  { href: "/services/ceramic-coating-bangalore", idx: "02", name: "Ceramic", id: "ceramic" },
-                  { href: "/service/exterior-detailing-hard-water-new", idx: "03", name: "Detailing", id: "detailing" },
-                ].map((s) => (
-                  <li key={s.id}>
-                    <Link href={s.href} className="ed-service" data-testid={`link-care-${s.id}`}>
-                      <span className="ed-service-idx">{s.idx}</span>
-                      <span className="ed-service-name">{s.name}</span>
+              <h2 className="ed-title" data-reveal>Our Car Protection and Detailing Services</h2>
+              <ul className="ed-services ed-services-long" data-reveal>
+                {HOME_SERVICE_ROWS.map((r, i) => (
+                  <li key={r.id}>
+                    <Link href={r.href} className="ed-service" data-testid={`link-care-${r.id}`}>
+                      <span className="ed-service-idx">{String(i + 1).padStart(2, "0")}</span>
+                      <span>
+                        <span className="ed-service-name">{r.name}</span>
+                        <span className="ed-service-sub">{r.body}</span>
+                      </span>
                       <ArrowUpRight className="ed-service-arrow" aria-hidden="true" />
                     </Link>
                   </li>
                 ))}
               </ul>
-              <p className="ed-care-sub" data-reveal>
-                Film, coating and care, all done in-studio in Adugodi.
-              </p>
               {/* Crawlable, visible links to the pages that carry the prices. Googlebot reads the rendered
                   page, and the home page is the one indexed page that passes them weight: before this the
                   rendered home linked to none of /ppf, /ceramic-coating/* or the interior-detailing guide. */}
@@ -594,30 +640,33 @@ export default function Home() {
       <section className="ed-why" data-testid="section-why">
         <div className="wrap">
           <p className="ed-label" data-reveal>04 / Why P91</p>
-          <dl className="ed-why-grid" data-reveal>
-            <div><dt>Written warranty</dt><dd>On every coating and PPF job</dd></div>
-            <div><dt>Same-day service</dt><dd>Most detailing finished the day you book</dd></div>
-            <div><dt>Pickup &amp; drop</dt><dd>Available across Bangalore at cost</dd></div>
-            <div>
-              {offer.free ? (
-                <>
-                  <dt>Free to book</dt>
-                  <dd>No payment to reserve. Settle at the store, no hidden charges</dd>
-                </>
-              ) : (
-                <>
-                  <dt>Pay {formatINR(bookingFee)} to book</dt>
-                  <dd>Balance settled at the store, no hidden charges</dd>
-                </>
-              )}
-            </div>
-          </dl>
+          <h2 className="ed-title ed-title-wide" data-reveal>Why Choose P91 Car Care?</h2>
+          <ul className="ed-why-list" data-reveal>
+            {HOME_WHY_POINTS.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+          <p className="ed-fine" data-reveal>
+            {offer.free
+              ? "Free to book. No payment to reserve. Settle at the store, no hidden charges."
+              : `Pay ${formatINR(bookingFee)} to book. Balance settled at the store, no hidden charges.`}
+          </p>
           {/* Same data as the navbar's Products dropdown (lib/nav-menu.ts), so the two cannot disagree. */}
           {/* Three brand stories, each with one real studio photograph (the studio's own delivery and
               application stills), a label, a short line and its two strongest points. Copy is
               PRODUCT_BRANDS (lib/nav-menu.ts), so it matches the navbar and the brand pages. P91 Premium
               PPF is marked as our own line; nothing is claimed about how or where it is made. */}
           <div className="ed-brands" data-reveal>
+            <h2 className="ed-title ed-title-wide">Trusted Products. Professional Application.</h2>
+            <p className="ed-lede">
+              The quality of automotive protection depends on both the product and its installation. Our approach
+              focuses on selecting suitable products, preparing the vehicle correctly and inspecting the finish
+              before handover.
+            </p>
+            <p className="ed-lede">
+              Explore our previous work featuring vehicles such as the Toyota Vellfire, Nissan GT-R, Range Rover
+              Evoque and Toyota Innova Hycross.
+            </p>
             <p className="ed-brands-label">The brands behind our work</p>
             <div className="ed-brand-grid">
               {PRODUCT_BRANDS.map((b) => {
@@ -648,6 +697,21 @@ export default function Home() {
           </div>
           <p className="ed-fine" data-reveal>
             {WARRANTY_HANDOVER_LINE} {WARRANTY_BATCH_LINE}
+          </p>
+        </div>
+      </section>
+
+      {/* ---------- areas served (supplied content) ---------- */}
+      <section className="ed-area" id="areas" data-testid="section-area">
+        <div className="wrap">
+          <h2 className="ed-title ed-title-wide" data-reveal>Car Detailing Near Koramangala, HSR Layout and Shanti Nagar</h2>
+          <p className="ed-lede" data-reveal>
+            Located in Adugodi, P91 Car Care serves vehicle owners from Koramangala, HSR Layout, Shanti Nagar,
+            BTM Layout, Jayanagar and other areas of Bengaluru.
+          </p>
+          <p className="ed-lede" data-reveal>
+            Whether you have recently purchased a new car or want to restore the appearance of your existing
+            vehicle, our team can help you select a suitable protection package.
           </p>
         </div>
       </section>
@@ -683,7 +747,15 @@ export default function Home() {
       {/* ---------- visit the studio ----------
           Same address and phone as the footer and the Google Business Profile. Opening hours live
           on /contact (read from the booking system), so they are linked, not repeated here. */}
-      <VisitStudio />
+      <VisitStudio title="Visit P91 Car Care" />
+
+      <section className="ed-closing" data-testid="section-closing-cta">
+        <div className="wrap">
+          <h2 className="ed-title ed-title-wide" data-reveal>Protect Your Car. Preserve Its Finish.</h2>
+          <p className="ed-lede" data-reveal>Book your car care appointment today.</p>
+          <Link href="/services" className="cta-lg" data-reveal data-testid="link-closing-book">Book now</Link>
+        </div>
+      </section>
 
       </main>
 

@@ -16,6 +16,7 @@ import { useCinematic } from "@/hooks/use-cinematic";
 import { getSeoPage, guideLandingLink } from "@p91/content/seo-pages";
 import { hubOptionLinks } from "@p91/content/hub-option-links";
 import { HowItWorks, VisitStudio } from "@/components/redesign/studio-sections";
+import { GuideSections, GuideCta } from "@/components/guide-sections";
 
 /** Drops the "✓ " some records prefix to each item — the list already draws a tick. */
 function cleanIncluded(item: string) {
@@ -220,6 +221,9 @@ export default function SeoServicePage() {
             </span>
             <h1 className="seo-hero-h1" data-testid="text-seo-h1">{page.h1}</h1>
             <p className="article-lede svc-hero-lede">{page.lede}</p>
+            {(page.ledeExtra || []).map((t) => (
+              <p className="article-lede svc-hero-lede" key={t}>{t}</p>
+            ))}
             <div className="svc-hero-cta">
               <button type="button" className="cta-lg" onClick={openBooking} data-testid="button-seo-hero-book">Book now</button>
               <a href="#explore" className="cta-ghost" data-testid="link-seo-hero-explore">See the options</a>
@@ -404,10 +408,22 @@ export default function SeoServicePage() {
               {(page.context.paragraphs || []).map((p, i) => (
                 <p key={i}>{p}</p>
               ))}
+              {(page.context.bullets || []).length > 0 && (
+                <ul>
+                  {page.context.bullets!.map((b) => (
+                    <li key={b}>{b}</li>
+                  ))}
+                </ul>
+              )}
+              {(page.context.closing || []).map((p, i) => (
+                <p key={`c${i}`}>{p}</p>
+              ))}
             </div>
           </div>
         </div>
       </section>
+
+      {page.sections && <GuideSections sections={page.sections} />}
 
       <section className="section">
         <div className="wrap narrow">
@@ -429,6 +445,7 @@ export default function SeoServicePage() {
           </div>
         </div>
       </section>
+      {page.closingCta && <GuideCta cta={page.closingCta} />}
       <HowItWorks id={"how-it-works"} />
       <VisitStudio id={"visit"} />
 

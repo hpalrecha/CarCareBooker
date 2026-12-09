@@ -25,6 +25,19 @@ export interface SeoPageSection {
   paragraphs?: string[];
   /** Rendered as a <ul>. */
   bullets?: string[];
+  /** Paragraphs shown after the bullets. */
+  closing?: string[];
+  /** Rendered as <h3> + paragraph pairs, after the paragraphs. */
+  subsections?: { heading: string; body: string; bullets?: string[]; note?: string }[];
+  /** Plain internal links shown at the foot of the section. */
+  links?: { label: string; href: string }[];
+}
+
+/** The closing call to action: a heading, a line or two and a row of links. */
+export interface SeoPageCta {
+  heading: string;
+  paragraphs: string[];
+  buttons: { label: string; href: string }[];
 }
 
 export interface SeoPageFaq {
@@ -38,6 +51,8 @@ export interface SeoPage {
   /** Single <h1>. */
   h1: string;
   lede: string;
+  /** Further paragraphs under the lede in the hero. */
+  ledeExtra?: string[];
   /** <title>, kept under 60 characters. */
   title: string;
   /** <meta name="description">, kept under 160 characters. */
@@ -55,7 +70,11 @@ export interface SeoPage {
   includes: string[];
   /** The local-context section that gives the page its reason to rank. */
   context: SeoPageSection;
+  /** Further sections, shown between the context block and the FAQ. */
+  sections?: SeoPageSection[];
   faqs: SeoPageFaq[];
+  /** Shown after the FAQ. */
+  closingCta?: SeoPageCta;
   /**
    * Conversion page this guide should send a ready-to-book reader to.
    *
@@ -81,13 +100,16 @@ export interface SeoPage {
 export const SEO_PAGES: SeoPage[] = [
   {
     slug: "ceramic-coating-bangalore",
-    h1: "Ceramic Coating in Adugodi, Bangalore",
-    title: "Ceramic Coating in Bangalore | P91 Car Care",
+    h1: "Professional Ceramic Coating in Bangalore",
+    title: "Ceramic Coating in Bangalore | Nasiol Ceramic Coating | P91",
     description:
-      "Nano-ceramic coating with machine paint correction in Adugodi, Bangalore. Resists borewell water staining and makes every wash easier.",
+      "Professional ceramic coating in Bangalore for cars and motorcycles. Enhance gloss, water repellency and paint maintenance at P91 Car Care, Adugodi.",
     crumb: "Ceramic coating",
     lede:
-      "A plain guide to nano-ceramic coating in Bangalore: how borewell water damages clearcoat, what we do in the studio, and what a coating can and cannot do.",
+      "Enhance your vehicle's appearance and make everyday maintenance easier with professional ceramic coating at P91 Car Care, Adugodi, Bengaluru.",
+    ledeExtra: [
+      "We offer Nasiol ceramic coating solutions for car and motorcycle owners looking for enhanced gloss, hydrophobic surface properties and long-term paint maintenance.",
+    ],
     primaryServiceSlug: "1-year-ceramic-coating",
     bookHref: "/ceramic-coating/car",
     bookLabel: "Explore car ceramic coating pricing and booking",
@@ -97,48 +119,141 @@ export const SEO_PAGES: SeoPage[] = [
       "windshield-glass-coating-new",
     ],
     includes: [
-      "Full decontamination wash and clay bar treatment",
-      "Machine paint correction to remove swirls and water-spot etching",
-      "Panel wipe and surface preparation",
-      "Nano-ceramic coating applied panel by panel",
-      "Controlled curing, then final inspection under inspection lighting",
+      "Professional vehicle assessment and preparation.",
+      "Nasiol ceramic coating products.",
+      "Paint correction options based on vehicle condition.",
     ],
     context: {
-      heading: "How Bangalore borewell water damages clearcoats",
+      heading: "What Is Ceramic Coating?",
       paragraphs: [
-        "Most of Adugodi and the surrounding areas run on borewell supply with a high dissolved mineral content. When a droplet dries on a hot panel, the water leaves and the calcium and magnesium stay behind as a hard, alkaline deposit sitting right on your clearcoat.",
-        "In shade it washes off. In direct sun it starts etching a crater within days, and after that no chemical will fix it. The panel needs machine polishing. A coating does not make paint immune, but it gives you more time between the water landing and the damage starting.",
+        "Ceramic coating is a protective surface treatment applied to properly prepared automotive paint. It creates a protective layer designed to improve surface properties, enhance appearance and simplify routine cleaning. Unlike conventional waxing, ceramic coating is designed to provide more durable surface protection when correctly applied and maintained.",
       ],
     },
-    faqs: [
+    sections: [
       {
-        question: "How long does the car stay with you?",
-        answer:
-          "Usually a full day. Paint correction is the slow part. The coating itself goes on quickly, but it needs to cure properly before the car goes back out.",
+        heading: "Benefits of Ceramic Coating",
+        bullets: [
+          "Enhanced paint gloss and depth.",
+          "Improved water repellency.",
+          "Easier routine washing and maintenance.",
+          "Resistance to certain environmental contaminants.",
+          "Reduced adhesion of dirt and grime.",
+          "Improved surface appearance.",
+        ],
+        closing: ["Ceramic coating does not make a vehicle scratch-proof or immune to stone chips and water spots."],
       },
       {
-        question: "Is 9H a meaningful number?",
-        answer:
-          "Not really. It comes from a pencil hardness test on a flat panel and says little about scratches on a real car. Judge a coating by its warranty and by who is installing it.",
+        heading: "Why Ceramic Coating Is Useful in Bangalore",
+        paragraphs: [
+          "Bangalore's changing weather, road dust, outdoor parking and hard water can gradually affect your vehicle's appearance. Hard water deposits may leave mineral marks, particularly when water is allowed to dry on the vehicle. Ceramic coating helps improve water repellency and makes routine cleaning easier. Regular maintenance and proper drying remain important.",
+        ],
       },
       {
-        question: "Can I wash the car normally afterwards?",
-        answer:
-          "Yes, once it has cured. Use pH-neutral shampoo and dry the car by hand instead of letting it air-dry. The coating helps with hard water, but hard water can still mark it.",
+        heading: "Nasiol Ceramic Coating at P91 Car Care",
+        paragraphs: [
+          "Our team assesses your vehicle's condition and discusses suitable Nasiol coating options, preparation requirements and applicable warranty terms before application.",
+        ],
+      },
+      {
+        heading: "Our Ceramic Coating Process",
+        subsections: [
+          { heading: "Vehicle Inspection", body: "We inspect the paint condition to identify surface contamination, swirl marks and areas requiring preparation." },
+          { heading: "Cleaning and Decontamination", body: "The vehicle is thoroughly cleaned to remove surface dirt and bonded contaminants." },
+          { heading: "Paint Correction", body: "Where required and included in the selected package, machine polishing helps reduce suitable surface imperfections and improve paint clarity." },
+          { heading: "Surface Preparation", body: "The paint is prepared to support proper coating application." },
+          { heading: "Ceramic Coating Application", body: "The selected coating is applied panel by panel according to the product's application requirements." },
+          { heading: "Curing and Final Inspection", body: "The coating is allowed to cure under suitable conditions before final inspection and vehicle handover." },
+        ],
+      },
+      {
+        heading: "Ceramic Coating Packages for Cars and Bikes",
+        paragraphs: [
+          "P91 Car Care offers ceramic coating services for hatchbacks, sedans, SUVs, luxury vehicles and motorcycles. Explore our available one-year ceramic coating packages for cars and motorcycles. Current prices and package inclusions are available through our online booking system.",
+        ],
+        links: [
+          { label: "Ceramic coating for cars", href: "/ceramic-coating/car" },
+          { label: "Ceramic coating for bikes", href: "/ceramic-coating/bike" },
+        ],
+      },
+      {
+        heading: "Ceramic Coating vs Paint Protection Film",
+        paragraphs: [
+          "Ceramic coating is primarily suitable for enhanced gloss, water repellency and easier maintenance. Paint Protection Film provides a physical protective layer designed to help reduce certain stone-chip and scratch damage. Our team can help you select appropriate protection.",
+        ],
+        links: [{ label: "Paint Protection Film in Bangalore", href: "/services/paint-protection-film-bangalore" }],
+      },
+      {
+        heading: "Why Choose P91 Car Care for Ceramic Coating?",
+        bullets: [
+          "Professional vehicle assessment and preparation.",
+          "Nasiol ceramic coating products.",
+          "Paint correction options based on vehicle condition.",
+          "Controlled application and curing procedures.",
+          "Written warranty terms and transparent package information.",
+          "Previous customer projects available for reference.",
+        ],
+      },
+      {
+        heading: "Ceramic Coating Near Koramangala and HSR Layout",
+        paragraphs: [
+          "Our Adugodi studio serves customers from Koramangala, HSR Layout, Shanti Nagar, BTM Layout, Jayanagar and other areas of Bengaluru.",
+        ],
       },
     ],
+    faqs: [
+      {
+        question: "Where can I get professional ceramic coating in Bangalore?",
+        answer: "P91 Car Care in Adugodi offers professional Nasiol ceramic coating services for cars and motorcycles.",
+      },
+      {
+        question: "How much does ceramic coating cost in Bangalore?",
+        answer:
+          "Prices depend on the vehicle, coating package and paint preparation requirements. Explore current packages or request a vehicle-specific estimate.",
+      },
+      {
+        question: "Is ceramic coating worth it for a new car?",
+        answer: "Ceramic coating can help maintain a new vehicle's gloss and improve water repellency and ease of cleaning.",
+      },
+      {
+        question: "Does ceramic coating prevent scratches?",
+        answer:
+          "Ceramic coating does not make paint scratch-proof. Customers seeking physical protection against minor scratches and stone chips should also consider PPF.",
+      },
+      {
+        question: "How long does ceramic coating installation take?",
+        answer:
+          "The process generally requires a full day at our studio. Additional preparation or curing requirements may affect the timeline.",
+      },
+      {
+        question: "Can ceramic coating prevent hard water spots?",
+        answer:
+          "Ceramic coating improves water repellency but cannot completely prevent mineral deposits or water spots. Proper washing and drying are still necessary.",
+      },
+    ],
+    closingCta: {
+      heading: "Book Your Ceramic Coating Appointment",
+      paragraphs: ["Visit P91 Car Care, 49, 13th Cross, Ayappa Garden, Adugodi, Bengaluru – 560030."],
+      buttons: [
+        { label: "Explore Ceramic Coating Packages", href: "/ceramic-coating/car" },
+        { label: "Get a Quote", href: "https://wa.me/917406619191" },
+      ],
+    },
     related: ["paint-protection-film-bangalore", "interior-detailing-bangalore", "glass-sun-control-film-bangalore"],
   },
 
   {
     slug: "paint-protection-film-bangalore",
-    h1: "Paint Protection Film (PPF) in Adugodi, Bangalore",
-    title: "Paint Protection Film in Bangalore | P91 Car Care",
+    h1: "Professional Paint Protection Film (PPF) Installation in Bangalore",
+    title: "PPF Installation in Bangalore | STEK & P91 PPF | P91",
     description:
-      "Paint protection film fitted in Adugodi, Bangalore. Full-body and partial coverage for stone chips and kerb damage.",
+      "Looking for professional PPF installation in Bangalore? Explore STEK and P91 full-body and partial paint protection film packages at our Adugodi studio.",
     crumb: "Paint protection film",
     lede:
-      "A clear urethane layer over your paint, cut to each panel and fitted in a controlled bay, so stone chips, trolleys and kerbs hit the film instead of the clearcoat.",
+      "Protect your car's original paint with professionally installed Paint Protection Film at P91 Car Care, Adugodi, Bangalore.",
+    ledeExtra: [
+      "We offer STEK and P91 PPF solutions for vehicle owners looking to reduce everyday paint damage caused by minor scratches, stone chips, road debris and surface abrasion.",
+      "From selective panel protection to full-body PPF installation, our team helps you choose a suitable protection package based on your vehicle, driving habits and budget.",
+    ],
     primaryServiceSlug: "ppf-sedan",
     bookHref: "/ppf",
     bookLabel: "Explore car PPF pricing and booking",
@@ -154,36 +269,138 @@ export const SEO_PAGES: SeoPage[] = [
       "partial-ppf-suv",
     ],
     includes: [
-      "Panel-by-panel measurement and plotter-cut film",
-      "Full decontamination and paint inspection before fitting",
-      "Wrapped edges where the panel allows, so no lifting line is visible",
-      "Squeegee and heat-set, then a controlled cure",
-      "Written warranty terms provided at handover",
+      "STEK and P91 PPF options.",
+      "Full-body and partial protection.",
+      "Vehicle-specific package options.",
     ],
     context: {
-      heading: "How Bangalore traffic damages a front bumper",
+      heading: "Why Your Car Needs Paint Protection in Bangalore",
       paragraphs: [
-        "Stop-start traffic is the problem, not speed. Sit in a queue on the Outer Ring Road and your bumper is right behind someone else's tyres for an hour, with every one of them flicking grit at the nearest panel.",
-        "That is why the damage collects on the bumper, the front edge of the bonnet and the wing mirrors instead of spreading evenly. Film on just those panels costs a fraction of full-body coverage and takes most of what a Bangalore commute throws at it.",
+        "Daily commuting, congested roads, highway travel, construction dust and frequent washing can expose your vehicle to conditions that gradually affect its paintwork.",
+        "Paint Protection Film acts as a physical protective layer between your vehicle's painted surfaces and everyday external hazards.",
       ],
+      bullets: [
+        "Resistance to minor stone-chip damage and surface scratches.",
+        "Preservation of the vehicle's paint finish.",
+        "Self-healing and hydrophobic properties in selected film variants.",
+        "Reduced exposure of protected paint to everyday abrasion.",
+      ],
+      closing: ["The level of protection depends on the selected film, installation quality and severity of the impact."],
     },
-    faqs: [
+    sections: [
       {
-        question: "Full body or just the front?",
-        answer:
-          "For a daily commute, the front end takes most of the real damage. Full body makes sense if you plan to keep the car for years or sell it at a good price.",
+        heading: "PPF Brands Available at P91 Car Care",
+        subsections: [
+          {
+            heading: "STEK Paint Protection Film",
+            body: "STEK PPF offers automotive paint protection options for customers looking for premium film technology and finish. Customers can explore suitable film variants, surface properties and applicable warranty coverage before installation.",
+          },
+          {
+            heading: "P91 Paint Protection Film",
+            body: "P91 PPF is available in Basic and Premium protection packages for hatchbacks, sedans and SUVs. Our packages include product-dependent 5-year and 7-year warranty options, subject to applicable warranty terms.",
+          },
+        ],
+        links: [
+          { label: "STEK paint protection film", href: "/products/stek" },
+          { label: "P91 Premium PPF", href: "/products/p91-premium-ppf" },
+        ],
       },
       {
-        question: "Does film change the colour of the paint?",
-        answer:
-          "Gloss film should look the same as bare paint once it is fitted. Matte film changes the finish on purpose, so that is your choice, not a side effect.",
+        heading: "Full-Body PPF vs Partial PPF",
+        subsections: [
+          {
+            heading: "Full-Body PPF Installation",
+            body: "Full-body PPF provides broader coverage across the vehicle's painted exterior panels. It is suitable for owners looking for comprehensive protection for their new or existing car.",
+          },
+          {
+            heading: "Partial PPF Installation",
+            body: "Partial PPF focuses on selected areas frequently exposed to road debris and minor impacts, including front bumper, bonnet, front fenders, side mirrors and door edges. Our team can help you determine appropriate coverage.",
+          },
+        ],
       },
       {
-        question: "Can film be removed later?",
-        answer:
-          "Yes. Good film is made to come off without pulling the clearcoat with it, which is one reason the film brand matters more than the price.",
+        heading: "Our Professional PPF Installation Process",
+        subsections: [
+          { heading: "1. Vehicle Inspection", body: "We assess the vehicle's paint condition and discuss your protection requirements." },
+          { heading: "2. Surface Preparation", body: "The vehicle is cleaned and decontaminated before film application. Additional paint preparation requirements are assessed based on its condition." },
+          { heading: "3. Film Preparation", body: "The selected film is measured and prepared for individual vehicle panels." },
+          { heading: "4. Professional Installation", body: "The film is applied with attention to alignment, surface finish and edge detailing." },
+          { heading: "5. Final Inspection", body: "The installed film is inspected before the vehicle is prepared for handover." },
+          { heading: "6. Warranty and Maintenance Guidance", body: "Customers receive applicable written warranty terms and guidance on maintaining their installed film." },
+        ],
+      },
+      {
+        heading: "Why Choose P91 Car Care for PPF Installation?",
+        paragraphs: [
+          "Choosing the right PPF installer is as important as choosing the film itself. Customers can discuss product specifications, film options, installation procedures, previous work and warranty terms before selecting a package.",
+        ],
+        bullets: [
+          "STEK and P91 PPF options.",
+          "Full-body and partial protection.",
+          "Vehicle-specific package options.",
+          "Professional installation procedures.",
+          "Written warranty documentation.",
+          "Photographs of previous installation projects.",
+        ],
+      },
+      {
+        heading: "PPF Installation Cost in Bangalore",
+        paragraphs: [
+          "The cost of paint protection film installation depends on vehicle size, selected film, coverage requirements and paint preparation. Explore our PPF pricing page for available hatchback, sedan and SUV packages.",
+        ],
+        links: [{ label: "PPF installation cost in Bangalore", href: "/ppf" }],
+      },
+      {
+        heading: "PPF Installation Near Koramangala and HSR Layout",
+        paragraphs: [
+          "Our studio is located in Adugodi, Bangalore, and serves customers from Koramangala, HSR Layout, Shanti Nagar, BTM Layout, Jayanagar and surrounding areas.",
+        ],
       },
     ],
+    faqs: [
+      {
+        question: "Where can I get professional PPF installation in Bangalore?",
+        answer:
+          "P91 Car Care in Adugodi offers professional STEK and P91 Paint Protection Film installation for hatchbacks, sedans, SUVs and luxury vehicles.",
+      },
+      {
+        question: "How do I choose the best PPF installer in Bangalore?",
+        answer:
+          "Compare product authenticity, previous installation work, surface preparation procedures, finishing quality, pricing transparency and warranty support.",
+      },
+      {
+        question: "Is PPF worth installing on a new car?",
+        answer:
+          "PPF can help preserve a new vehicle's paint by reducing exposure to certain stone chips, minor scratches and everyday abrasion. Appropriate coverage depends on usage and budget.",
+      },
+      {
+        question: "Does PPF protect against all scratches?",
+        answer: "No. PPF cannot guarantee protection against deep scratches, severe impacts or accidents.",
+      },
+      {
+        question: "Can PPF be removed later?",
+        answer:
+          "Yes. Professional removal is possible, but the outcome depends on the film, adhesive, paint condition, installation quality and removal technique.",
+      },
+      {
+        question: "How long does full-body PPF installation take?",
+        answer:
+          "Listed Basic and Premium full-body packages generally require approximately two to three days. Actual timelines depend on the vehicle and installation requirements.",
+      },
+      {
+        question: "Does P91 Car Care provide a PPF warranty?",
+        answer: "Yes. Written warranty terms are provided for eligible installations. Duration and coverage depend on the selected product.",
+      },
+    ],
+    closingCta: {
+      heading: "Book Your PPF Installation in Bangalore",
+      paragraphs: ["Visit P91 Car Care in Adugodi to explore paint protection film options for your vehicle."],
+      buttons: [
+        { label: "Explore PPF Packages", href: "/ppf" },
+        { label: "Request a Quote", href: "https://wa.me/917406619191" },
+        { label: "Visit Our Studio", href: "/contact" },
+      ],
+    },
     related: ["ceramic-coating-bangalore", "glass-sun-control-film-bangalore", "interior-detailing-bangalore"],
   },
 

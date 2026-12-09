@@ -244,7 +244,10 @@ export function serveStatic(app: Express, distPathOverride?: string) {
           // the FAQs true of every package are added there (generalPackageFaqs); the packages come from packages below.
           const general = landing.packageComparison === true;
           // The bike page has its own FAQ in place of the car-worded one in its row (lib/bike-landing-copy.ts).
-          const landingService = service ? withBikeLandingCopy(service as CrawlableService) : service;
+          const landingBase = service ? withBikeLandingCopy(service as CrawlableService) : service;
+          // A page that carries its own questions (LandingPage.contentFaqs, /ppf) has them, and their schema, in the prerendered
+          // HTML already, so the catalogue row's questions are left out here and the FAQ is not stated twice.
+          const landingService = landingBase && landing.contentFaqs ? { ...landingBase, faq: [] } : landingBase;
           const catalogueExtras = service?.isActive ? landingServiceExtras(landingService as CrawlableService, { general }) : "";
           // /ppf: the Basic and Premium packages and all six prices, in the first response (not only after a click).
           // Read from the same catalogue rows as the page; any failure falls through to the unchanged behaviour.

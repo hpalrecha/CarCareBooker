@@ -34,23 +34,22 @@ export interface StaticSeoPage {
 
 export const HOME_SEO: StaticSeoPage = {
   path: "/",
-  // Was 77 characters ("P91 Car Care — Car Detailing, PPF & Ceramic Coating in Adugodi,
-  // Bangalore") and was cut off in results. Same words, shortened.
-  // Both target phrases in full ("paint protection film", "ceramic coating") for the
-  // homepage's search terms. "Car Detailing" dropped to stay under 60 characters.
-  title: "Paint Protection Film & Ceramic Coating in Adugodi | P91",
+  // Supplied content (P91_Car_Care_Website_Content, Dec 2026). The supplied title ends "| P91 Car Care" (65 characters);
+  // shortened to the brand mark to stay inside the 60-character limit the tests enforce.
+  title: "Car Detailing in Bangalore | PPF & Ceramic Coating | P91",
   description:
-    "Premium car detailing in Bangalore. Expert STEK PPF installation, ceramic coating, " +
-    "paint correction and interior detailing in Adugodi near Koramangala. Pickup and drop available.",
-  // "Car Care" (the brand name and the audit's target keyword) did not appear verbatim in
-  // the H1 before — it only said "Car Detailing" — so the page's most-weighted on-page
-  // signal never matched its own brand/service term. Same facts, brand name restored.
-  // 68 characters: the audit's limit is 70 (the previous 75 added "Studio"). Same words otherwise.
-  h1: "P91 Car Care | Best Car Detailing, PPF & Ceramic Coating in Bangalore",
+    "Professional car detailing, PPF installation and ceramic coating in Bangalore. " +
+    "Explore STEK, P91 PPF and Nasiol coating options at our Adugodi studio.",
+  h1: "Professional Car Detailing, PPF & Ceramic Coating in Bangalore",
   lede:
-    "Ceramic coating, paint protection film and full interior work, done properly. " +
-    "Written warranty terms come with every job, and you can book online in under a minute.",
+    "Your car deserves protection that goes beyond appearance. At P91 Car Care, we provide professional " +
+    "paint protection film installation, ceramic coating, interior rejuvenation and exterior detailing " +
+    "to help protect, restore and maintain your vehicle.",
 };
+
+/** The second hero paragraph on the homepage, under HOME_SEO.lede. */
+export const HOME_HERO_SECOND =
+  "Based in Adugodi, Bengaluru, our studio offers automotive protection solutions for hatchbacks, sedans, SUVs and luxury vehicles.";
 
 export const SERVICES_SEO: StaticSeoPage = {
   path: "/services",
@@ -89,11 +88,11 @@ export const CONTACT_SEO: StaticSeoPage = {
 
 export const FAQ_SEO: StaticSeoPage = {
   path: "/faq",
-  title: "PPF, Ceramic Coating & Car Detailing FAQs in Bangalore | P91",
+  title: "Car Detailing, PPF & Ceramic Coating FAQs Bangalore | P91",
   description:
-    "Find answers about PPF installation, STEK PPF, ceramic coating and car detailing in Bangalore. " +
-    "Explore P91 Car Care services, pricing and warranty information.",
-  h1: "Car Detailing, Paint Protection Film & Ceramic Coating in Bangalore: Complete Guide & FAQs",
+    "Find answers about PPF installation, ceramic coating, car detailing costs, warranties and " +
+    "choosing a professional car care studio in Bangalore.",
+  h1: "Car Detailing, PPF and Ceramic Coating FAQs – Bangalore",
 };
 
 export const GALLERY_SEO: StaticSeoPage = {

@@ -395,6 +395,8 @@ async function main() {
           ["Services", "/services"],
           [p.eyebrow || p.h1, p.path],
         ]),
+        // A page with its own questions (/ppf) bakes their FAQPage schema in; its rendered FAQ is the same list.
+        ...(p.contentFaqs && content.faqPageSchema(p.contentFaqs) ? [content.faqPageSchema(p.contentFaqs)] : []),
       ],
     });
   }

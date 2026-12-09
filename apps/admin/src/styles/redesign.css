@@ -957,6 +957,22 @@
 @media (max-width: 860px) { .p91x .ed-faq-list { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
 @media (max-width: 860px) { .p91x .ed-why-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .p91x .ed-why-grid { grid-template-columns: minmax(0, 1fr); } }
+/* Homepage blocks added with the supplied content (Dec 2026): five service rows with a line each, the "Why choose" list,
+   the areas-served band and the closing call to action. Same rhythm as .ed-faq so the stacked scroll behaves the same. */
+.p91x .ed-services-long .ed-service { align-items: start; }
+.p91x .ed-services-long .ed-service-name { font-size: clamp(26px, 2.8vw, 40px); letter-spacing: -.025em; }
+.p91x .ed-services-long .ed-service-sub { margin-top: 8px; max-width: 52ch; line-height: 1.55; }
+.p91x .ed-services-long .ed-service-arrow { margin-top: 6px; }
+.p91x .ed-why-list { list-style: none; margin: 0 0 clamp(28px, 4vh, 44px); padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 4vw, 56px); border-top: 1px solid var(--medium-gray); }
+.p91x .ed-why-list li { padding: 16px 0; border-bottom: 1px solid var(--medium-gray); font-size: 16px; line-height: 1.55; color: var(--txt-2); }
+.p91x .ed-why .ed-title-wide { max-width: 22ch; }
+.p91x .ed-brands .ed-title-wide { max-width: 22ch; margin-bottom: 20px; font-size: clamp(30px, 4.2vw, 56px); }
+.p91x .ed-brands .ed-lede { max-width: 62ch; margin-bottom: 16px; }
+.p91x.home-page :is(.ed-area, .ed-closing) { padding-block: clamp(56px, 8vh, 96px); border-top: 1px solid var(--medium-gray); }
+.p91x :is(.ed-area, .ed-closing) .ed-title { font-size: clamp(30px, 4.2vw, 56px); max-width: 24ch; }
+.p91x :is(.ed-area, .ed-closing) .ed-lede { max-width: 62ch; margin-bottom: 16px; }
+.p91x .ed-closing .cta-lg { display: inline-block; margin-top: 12px; }
+@media (max-width: 860px) { .p91x .ed-why-list { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- how it works (home) ---------- */
 .p91x .ed-steps { padding-block: clamp(64px, 9vh, 104px); border-top: 1px solid var(--medium-gray); }

@@ -16,6 +16,8 @@
  *   2026-11-18  af30871  How it works and Visit the studio sections added to /services, /products and the four guides
  *   2026-11-18  e9593af  /ppf shows package-neutral FAQs only; /ceramic-coating/bike gets its own FAQ
  *   2026-11-20  6aa74de  homepage title, description and H1; six FAQs added on /faq
+ *   2026-12-09  supplied website content (P91_Car_Care_Website_Content): /, /faq, /ppf, /blog, the PPF and ceramic guides and the
+ *                         opening of the two Bangalore blog posts
  *   2026-09-24  Nasiol brand entry (30 lines), no later material change
  * Left out on purpose: /products/stek and /products/p91-premium-ppf (2 and 3 lines on 17 Nov), /gallery and /contact (2 lines).
  *
@@ -28,27 +30,27 @@
  * Relative imports only: apps/api/src/routes.ts bundles this through esbuild.
  */
 export const SITEMAP_LASTMOD: Readonly<Record<string, string>> = Object.freeze({
-  "/": "2026-11-20",
+  "/": "2026-12-09",
   "/services": "2026-11-18",
   "/products": "2026-11-18",
   "/products/nasiol": "2026-09-24",
-  "/services/ceramic-coating-bangalore": "2026-11-18",
-  "/services/paint-protection-film-bangalore": "2026-11-18",
+  "/services/ceramic-coating-bangalore": "2026-12-09",
+  "/services/paint-protection-film-bangalore": "2026-12-09",
   "/services/interior-detailing-bangalore": "2026-11-18",
   "/services/glass-sun-control-film-bangalore": "2026-11-18",
-  "/blog": "2026-11-17",
-  "/blog/ppf-koramangala-hsr-layout-shanti-nagar-adugodi": "2026-11-17",
+  "/blog": "2026-12-09",
+  "/blog/ppf-koramangala-hsr-layout-shanti-nagar-adugodi": "2026-12-09",
   "/blog/ppf-vs-ceramic-coating-bangalore": "2026-11-17",
   "/blog/hard-water-spot-removal-bangalore": "2026-11-17",
   "/blog/windshield-heat-rejection-film-summer": "2026-11-17",
   "/blog/is-your-ppf-really-made-in-usa": "2026-11-17",
   "/blog/how-much-ppf-does-your-car-need": "2026-11-17",
   "/blog/monsoon-damage-car-bangalore": "2026-11-17",
-  "/blog/best-car-detailing-in-bangalore": "2026-11-17",
+  "/blog/best-car-detailing-in-bangalore": "2026-12-09",
   "/ceramic-coating/car": "2026-11-17",
   "/ceramic-coating/bike": "2026-11-18",
-  "/ppf": "2026-11-18",
-  "/faq": "2026-11-20",
+  "/ppf": "2026-12-09",
+  "/faq": "2026-12-09",
 });
 
 /** Last material change to the service-item template (How it works and Visit sections, commit af30871). */

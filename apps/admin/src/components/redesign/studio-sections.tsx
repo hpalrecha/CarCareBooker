@@ -32,14 +32,14 @@ export function HowItWorks({ id = "how-it-works" }: { id?: string }) {
   );
 }
 
-export function VisitStudio({ id = "visit" }: { id?: string }) {
+export function VisitStudio({ id = "visit", title }: { id?: string; title?: string }) {
   const v = VISIT_STUDIO;
   return (
     <section className="ed-visit" id={id} data-testid="section-visit">
       <div className="wrap ed-visit-inner">
         <div>
           <p className="ed-label" data-reveal>{v.label}</p>
-          <h2 className="ed-title" data-reveal>{v.title}</h2>
+          <h2 className="ed-title" data-reveal>{title ?? v.title}</h2>
           <address data-reveal>
             {v.addressLines.map((line, i) => (
               <span key={line}>

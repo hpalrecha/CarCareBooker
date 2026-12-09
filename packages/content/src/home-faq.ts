@@ -16,7 +16,7 @@ export interface HomeFaq {
 }
 
 /** The About section heading: carries both target phrases. Shared so the page and the raw HTML agree. */
-export const HOME_ABOUT_H2 = "Ceramic coating and paint protection film, done properly.";
+export const HOME_ABOUT_H2 = "Complete Car Care. Under One Roof.";
 
 export const HOME_FAQ_HEADING = "Ceramic coating and paint protection film: your questions";
 

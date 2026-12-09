@@ -31,6 +31,7 @@ import { resolveServiceImage, type ServiceRecord } from "@p91/content/canonical-
 import { formatServiceTime } from "@p91/content/service-time";
 import { withCeramicTiming } from "@p91/content/ceramic-timing";
 import { generalPackageFaqs } from "@p91/content/withheld-claims";
+import { GuideSections, GuideCta } from "@/components/guide-sections";
 import { withBikeLandingCopy } from "@p91/content/bike-landing-copy";
 import {
   getLandingPage,
@@ -243,7 +244,8 @@ export default function CampaignLanding({ path }: CampaignLandingProps) {
   // so the FAQ the page shows, the server HTML and the FAQPage schema agree (lib/withheld-claims.ts).
   // /ppf (several packages): only the FAQs true of every package, not the ones written for the selected body type's package.
   const rowFaqs = Array.isArray(service?.faq) ? service!.faq! : [];
-  const faqs = displayableFaqs(page.packageComparison ? generalPackageFaqs(rowFaqs) : rowFaqs);
+  // A page that carries its own questions (/ppf, LandingPage.contentFaqs) shows those instead of the row's.
+  const faqs = displayableFaqs(page.contentFaqs ?? (page.packageComparison ? generalPackageFaqs(rowFaqs) : rowFaqs));
   if (faqs.length > 0) {
     schemas.push({
       "@context": "https://schema.org",
@@ -574,6 +576,9 @@ export default function CampaignLanding({ path }: CampaignLandingProps) {
         </div>
       </section>
 
+      {/* ---------- written sections and closing call to action (supplied content; /ppf) ---------- */}
+      {page.contentSections && <GuideSections sections={page.contentSections} />}
+
       {/* ---------- 6. what's included, from the catalogue row ---------- */}
       {displayableIncludes(service?.whatIncluded).length > 0 && (
         <section className="section lp-tight">
@@ -670,6 +675,8 @@ export default function CampaignLanding({ path }: CampaignLandingProps) {
           </div>
         </section>
       )}
+
+      {page.closingCta && <GuideCta cta={page.closingCta} />}
 
       {/* ---------- 8. genuine articles ---------- */}
       <BlogCarousel posts={posts} bySlug={bySlug} />

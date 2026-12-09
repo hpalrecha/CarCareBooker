@@ -4,13 +4,10 @@ import SiteFooter from "@/components/redesign/site-footer";
 import { useSeoMeta } from "@/hooks/use-seo-meta";
 import { FAQ_SEO } from "@p91/content/static-seo";
 import {
-  FAQ_GROUPS,
-  FAQ_INTRO,
+  FAQ_HUB_GROUPS,
   FAQ_SERVICE_CARDS,
-  FAQ_COMPARISON,
-  FAQ_COMPARISON_AFTER,
-  FAQ_LAST_UPDATED_LABEL,
-  FAQ_LAST_UPDATED,
+  FAQ_HUB_LAST_UPDATED_LABEL,
+  FAQ_HUB_LAST_UPDATED,
   faqHubSchema,
 } from "@p91/content/faq-page";
 
@@ -48,13 +45,8 @@ export default function FaqPage() {
             <p className="ed-label">FAQs</p>
             <h1 className="faq-h1" data-testid="text-faq-h1">{FAQ_SEO.h1}</h1>
             <p className="faq-updated">
-              Last updated <time dateTime={FAQ_LAST_UPDATED}>{FAQ_LAST_UPDATED_LABEL}</time>
+              Last updated <time dateTime={FAQ_HUB_LAST_UPDATED}>{FAQ_HUB_LAST_UPDATED_LABEL}</time>
             </p>
-            <div className="faq-intro">
-              {FAQ_INTRO.map((t) => (
-                <p key={t}>{t}</p>
-              ))}
-            </div>
           </div>
         </section>
 
@@ -71,14 +63,14 @@ export default function FaqPage() {
               ))}
             </ul>
             <nav className="faq-jump" aria-label="FAQ sections">
-              {FAQ_GROUPS.map((g) => (
+              {FAQ_HUB_GROUPS.map((g) => (
                 <a key={g.id} href={`#${g.id}`}>{g.heading}</a>
               ))}
             </nav>
           </div>
         </section>
 
-        {FAQ_GROUPS.map((g) => (
+        {FAQ_HUB_GROUPS.map((g) => (
           <section key={g.id} id={g.id} className="faq-group" data-testid={`section-faq-${g.id}`}>
             <div className="wrap">
               <h2 className="faq-h2">{g.heading}</h2>
@@ -90,23 +82,6 @@ export default function FaqPage() {
                   </div>
                 ))}
               </dl>
-              {g.id === FAQ_COMPARISON_AFTER && (
-                <div className="faq-table-wrap">
-                  <h3 className="faq-h3">{FAQ_COMPARISON.heading}</h3>
-                  <table className="faq-table">
-                    <thead>
-                      <tr>{FAQ_COMPARISON.columns.map((c) => <th key={c} scope="col">{c}</th>)}</tr>
-                    </thead>
-                    <tbody>
-                      {FAQ_COMPARISON.rows.map((r) => (
-                        <tr key={r[0]}>
-                          {r.map((c, i) => (i === 0 ? <th key={c} scope="row">{c}</th> : <td key={c}>{c}</td>))}
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              )}
             </div>
           </section>
         ))}

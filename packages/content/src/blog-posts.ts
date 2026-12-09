@@ -113,7 +113,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "Paint Protection Film in Bangalore: A Guide for Koramangala, HSR Layout and Shanti Nagar Car Owners",
     seoTitle: "PPF & Ceramic Coating near Koramangala & HSR | P91",
     date: "2026-10-05",
-    updated: "2026-11-17",
+    updated: "2026-12-09",
     readMinutes: 4,
     category: "Protection",
     // Also the meta description (blog-post.tsx and prerender.mjs both use the excerpt).
@@ -129,6 +129,29 @@ export const BLOG_POSTS: BlogPost[] = [
       square: true,
     },
     body: [
+      { type: "h2", text: "Professional PPF Installation Near Koramangala, HSR Layout and Shanti Nagar" },
+      { type: "p", text: "P91 Car Care is an automotive paint protection and detailing studio located in Adugodi, Bengaluru." },
+      {
+        type: "p",
+        text: "Customers from Koramangala, HSR Layout, Shanti Nagar and surrounding areas can explore STEK and P91 Paint Protection Film options at our studio.",
+      },
+      { type: "p", text: "Available protection solutions include full-body PPF, selected panel protection and ceramic coating services." },
+      {
+        type: "p",
+        text: "Before booking, customers can discuss film variants, vehicle-specific pricing, installation timelines, previous work and applicable warranty terms.",
+      },
+      { type: "h2", text: "PPF Installation Cost for Bangalore Car Owners" },
+      { type: "p", text: "PPF installation costs depend on vehicle size, selected film, coverage and preparation requirements." },
+      {
+        type: "p",
+        text: "P91 Car Care offers Basic and Premium full-body PPF packages for hatchbacks, sedans and SUVs, with applicable 5-year and 7-year warranty options.",
+      },
+      { type: "p", text: "Visit our dedicated [PPF pricing page](/ppf) to compare package details." },
+      {
+        type: "p",
+        text: "Customers interested in STEK PPF or partial panel protection can contact the studio for a vehicle-specific quotation.",
+      },
+
       { type: "h2", text: "What is paint protection film?" },
       {
         type: "p",
@@ -857,7 +880,7 @@ export const BLOG_POSTS: BlogPost[] = [
     // Supplied wording, over the usual 60 characters; search results may truncate it.
     seoTitle: "Best Car Detailing in Bangalore: Buyer's Guide | P91",
     date: "2026-10-07",
-    updated: "2026-11-17",
+    updated: "2026-12-09",
     readMinutes: 6,
     category: "Protection",
     // Also the meta description (blog-post.tsx and prerender.mjs both use the excerpt).
@@ -873,6 +896,33 @@ export const BLOG_POSTS: BlogPost[] = [
       square: true,
     },
     body: [
+      { type: "h2", text: "How to Compare Professional Car Detailing Studios in Bangalore" },
+      { type: "p", text: "Before choosing a car detailing studio, evaluate the following factors:" },
+      {
+        type: "ul",
+        items: [
+          "**Product authenticity:** Exact brand and product variant.",
+          "**Installation quality:** Previous work and finishing details.",
+          "**Workshop facilities:** Suitable preparation and application environment.",
+          "**Pricing:** Vehicle-specific package inclusions.",
+          "**Warranty:** Written terms and registration requirements.",
+          "**Customer experience:** Recent reviews and service feedback.",
+          "**Aftercare:** Maintenance guidance and ongoing support.",
+        ],
+      },
+      {
+        type: "p",
+        text: "P91 Car Care in Adugodi offers STEK and P91 Paint Protection Film, Nasiol ceramic coating, interior detailing and exterior paint care.",
+      },
+      {
+        type: "p",
+        text: "Customers can explore previous installation projects, compare available packages and discuss product specifications and warranty terms before booking.",
+      },
+      {
+        type: "p",
+        text: "The best car detailing studio for your vehicle is one that meets your protection requirements, budget and workmanship expectations.",
+      },
+
       {
         type: "p",
         text:
@@ -1127,11 +1177,40 @@ export function postsNewestFirst(): BlogPost[] {
  * indexed one string and a visitor seen another. Anything the prerenderer can import, it
  * should — a shared constant cannot drift.
  */
-export const BLOG_INDEX_TITLE = "Car Care Guides & Detailing Advice | P91 Car Care";
+export const BLOG_INDEX_TITLE = "Car Care, PPF & Ceramic Coating Guides Bangalore | P91";
 
 export const BLOG_INDEX_DESCRIPTION =
-  "Straight answers on ceramic coating, paint protection film, hard water spots and sun " +
-  "control film — written for Bangalore conditions by the P91 Car Care studio.";
+  "Explore expert car care guides covering PPF, ceramic coating, paint protection, detailing and " +
+  "vehicle maintenance for Bangalore car owners.";
+
+/** The /blog page's own copy (supplied content, Dec 2026). Category pages keep their generated wording. */
+export const BLOG_INDEX_H1 = "Car Care, Paint Protection and Detailing Guides";
+export const BLOG_INDEX_INTRO: string[] = [
+  "Make informed decisions about protecting and maintaining your vehicle.",
+  "The P91 Car Care knowledge centre brings together practical automotive care guides for Bangalore car owners, covering Paint Protection Film, ceramic coating, paint correction, interior detailing, windshield care and routine vehicle maintenance.",
+  "Explore our guides to understand protection technologies, compare available options, evaluate installation quality and choose suitable services for your vehicle.",
+];
+export const BLOG_INDEX_TOPICS_HEADING = "Explore Our Car Care Guides";
+export const BLOG_INDEX_TOPICS: { heading: string; body: string }[] = [
+  {
+    heading: "Paint Protection Film",
+    body: "Learn how PPF works, compare full-body and partial coverage, understand warranty options and discover what to look for when choosing a PPF installer in Bangalore.",
+  },
+  {
+    heading: "Ceramic Coating",
+    body: "Understand ceramic coating technology, surface preparation, hydrophobic properties, maintenance requirements and the differences between ceramic coating and PPF.",
+  },
+  {
+    heading: "Car Detailing and Maintenance",
+    body: "Discover practical ways to maintain your vehicle's interior and exterior, manage hard water deposits and protect its appearance throughout Bangalore's changing weather conditions.",
+  },
+  {
+    heading: "Choosing the Right Car Care Studio",
+    body: "Learn how to evaluate automotive protection products, professional workmanship, previous installations, pricing and warranty support.",
+  },
+];
+export const BLOG_INDEX_CLOSING =
+  "Our guides are developed from automotive protection knowledge and the practical services offered at P91 Car Care in Adugodi, Bengaluru.";
 
 /** <title> for a category listing. */
 export function categoryTitle(category: string): string {

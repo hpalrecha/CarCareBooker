@@ -220,6 +220,7 @@
   max-width: 58ch;
   margin: 0;
 }
+.p91x-editorial .ed-masthead p + p { margin-top: var(--ed-space-s); }
 
 /* ---------- category nav ----------
    A real <nav> of links to /blog/category/:slug, not a click handler over a list
@@ -345,6 +346,18 @@
   color: var(--ed-accent);
   margin-top: auto;
 }
+
+/* "Explore Our Car Care Guides": four short topic blocks and a closing line, under the post grid on /blog. */
+.p91x-editorial .ed-topics {
+  margin-top: var(--ed-space-xl);
+  padding-top: var(--ed-space-l);
+  border-top: 1px solid var(--ed-line-soft);
+  max-width: 68ch;
+}
+.p91x-editorial .ed-topics h2 { font-size: var(--ed-step-3); margin: 0 0 var(--ed-space-m); color: var(--ed-ink); }
+.p91x-editorial .ed-topics h3 { font-size: var(--ed-step-1); margin: var(--ed-space-m) 0 var(--ed-space-xs); color: var(--ed-ink); }
+.p91x-editorial .ed-topics p { margin: 0; color: var(--ed-ink-2); line-height: 1.6; }
+.p91x-editorial .ed-topics > p:last-child { margin-top: var(--ed-space-m); }
 
 .p91x-editorial .ed-empty {
   padding: var(--ed-space-xl) 0;

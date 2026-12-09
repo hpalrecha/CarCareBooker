@@ -1,18 +1,18 @@
-import type { StaticSeoPage } from "./static-seo";
-import type { SeoPage } from "./seo-pages";
+import { HOME_HERO_SECOND, type StaticSeoPage } from "./static-seo";
+import type { SeoPage, SeoPageSection, SeoPageCta } from "./seo-pages";
 import type { BlogPost } from "./blog-posts";
 import type { LandingPage } from "./landing-pages";
 import type { BrandPage } from "./brand-pages";
 import { formatINR } from "./canonical-services";
 import { ADDRESS_CONFIRMED, STREET_ADDRESS, POSTAL_CODE, PHONE } from "./local-business";
 import { PRODUCT_BRANDS, SERVICES_COLUMNS, resourcesGuideLinks } from "./nav-menu";
-import { BLOG_POSTS } from "./blog-posts";
+import { BLOG_POSTS, BLOG_INDEX_H1, BLOG_INDEX_INTRO, BLOG_INDEX_TOPICS_HEADING, BLOG_INDEX_TOPICS, BLOG_INDEX_CLOSING } from "./blog-posts";
 import { HOME_PACKAGE_LINKS } from "./home-package-links";
 import { SERVICE_GUIDE_LINKS, SERVICE_PRICE_LINKS, type HubLink } from "./service-hub-links";
 import { hubOptionLinks } from "./hub-option-links";
 import { STUDIO_PHOTOS, REEL_CAPTIONS } from "./gallery-photos";
 import {
-  FAQ_GROUPS, FAQ_INTRO, FAQ_SERVICE_CARDS, FAQ_COMPARISON, FAQ_COMPARISON_AFTER, FAQ_LAST_UPDATED_LABEL,
+  FAQ_HUB_GROUPS, FAQ_SERVICE_CARDS, FAQ_HUB_LAST_UPDATED_LABEL,
 } from "./faq-page";
 import { HOME_FAQS, HOME_FAQ_HEADING, HOME_ABOUT_H2 } from "./home-faq";
 import { relatedLinksFor, type RelatedLink } from "./service-related-links";
@@ -202,11 +202,11 @@ export function howItWorksContent(): string {
 }
 
 /** "Visit the studio in Adugodi.": address and the four actions. Same data the page renders. */
-export function visitStudioContent(): string {
+export function visitStudioContent(title?: string): string {
   const v = VISIT_STUDIO;
   return (
     p(v.label) +
-    h2(v.title) +
+    h2(title ?? v.title) +
     `<address>${v.addressLines.map((l) => e(l)).join("<br>")}</address>` +
     `<p><a href="${e(v.callHref)}" ${GREEN_LINK}>${e(v.callLabel)}</a> · <a href="${e(v.whatsappHref)}" ${GREEN_LINK}>${e(v.whatsappLabel)}</a> · <a href="${e(v.directionsHref)}" ${GREEN_LINK}>${e(v.directionsLabel)}</a> · <a href="${e(v.hoursHref)}" ${GREEN_LINK}>${e(v.hoursLabel)}</a></p>`
   );
@@ -283,23 +283,15 @@ export function contactPageContent(page: StaticSeoPage): string {
   );
 }
 
-/** /faq — intro, service links, every question and the PPF vs ceramic table, as faq.tsx renders them. */
+/** /faq — heading, service links and every question, as faq.tsx renders them. */
 export function faqPageContent(page: StaticSeoPage): string {
   const link = (href: string, label: string) => `<a href="${e(href)}" style="color:#4ade80">${e(label)}</a>`;
-  const table =
-    "<table><thead><tr>" + FAQ_COMPARISON.columns.map((c) => `<th>${e(c)}</th>`).join("") + "</tr></thead><tbody>" +
-    FAQ_COMPARISON.rows.map((r) => "<tr>" + r.map((c) => `<td>${e(c)}</td>`).join("") + "</tr>").join("") +
-    "</tbody></table>";
   return shell(
     h1(page.h1) +
-      p(`Last updated ${FAQ_LAST_UPDATED_LABEL}`) +
-      FAQ_INTRO.map(p).join("") +
+      p(`Last updated ${FAQ_HUB_LAST_UPDATED_LABEL}`) +
       h2("Automotive protection solutions at P91 Car Care") +
       `<ul>${FAQ_SERVICE_CARDS.map((c) => `<li>${link(c.href, c.title)}: ${e(c.body)}</li>`).join("")}</ul>` +
-      FAQ_GROUPS.map(
-        (g) =>
-          h2(g.heading) + faqList(g.items) + (g.id === FAQ_COMPARISON_AFTER ? h2(FAQ_COMPARISON.heading) + table : ""),
-      ).join(""),
+      FAQ_HUB_GROUPS.map((g) => h2(g.heading) + faqList(g.items)).join(""),
   );
 }
 
@@ -316,9 +308,11 @@ export function faqPageContent(page: StaticSeoPage): string {
 export function homePageContent(page: StaticSeoPage): string {
   // Exact hrefs and labels from the "02 / What we do" section of home.tsx.
   const whatWeDo = [
-    { href: "/services/paint-protection-film-bangalore", name: "PPF" },
-    { href: "/services/ceramic-coating-bangalore", name: "Ceramic" },
-    { href: "/service/exterior-detailing-hard-water-new", name: "Detailing" },
+    { href: "/services/paint-protection-film-bangalore", name: "Paint Protection Film (PPF)", body: "Protect your vehicle against minor scratches, stone chips and everyday surface abrasion with STEK and P91 Paint Protection Film. Explore full-body and partial protection options based on your vehicle and driving requirements." },
+    { href: "/services/ceramic-coating-bangalore", name: "Ceramic Coating", body: "Enhance your vehicle's gloss, water repellency and ease of maintenance with professional Nasiol ceramic coating solutions." },
+    { href: "/services/interior-detailing-bangalore", name: "Interior Detailing", body: "Refresh your vehicle's cabin with professional interior cleaning and rejuvenation treatments." },
+    { href: "/service/exterior-detailing-hard-water-new", name: "Exterior Detailing", body: "Restore your vehicle's appearance with paint care, polishing and surface restoration treatments based on its condition." },
+    { href: "/services/glass-sun-control-film-bangalore", name: "Glass and Windshield Care", body: "Explore windshield polishing, glass coatings and automotive sun-control solutions, subject to applicable vehicle regulations." },
   ];
   // Exact captions and hrefs from the "03 / Real work" gallery grid — every card links to
   // /gallery, same as the page.
@@ -340,20 +334,23 @@ export function homePageContent(page: StaticSeoPage): string {
   return shell(
     h1(page.h1) +
       (page.lede ? p(page.lede) : "") +
+      p(HOME_HERO_SECOND) +
       ul(["Same-day slots", "Warranty on coatings", "Adugodi, Bangalore"]) +
       p("Films and coatings we fit") +
       ul(PRODUCT_BRANDS.map((b) => b.name)) +
       p("01 / About P91") +
       h2(HOME_ABOUT_H2) +
       p(
-        "P91 Car Care is a car detailing, ceramic coating and paint protection film studio " +
-          `in Adugodi, Bangalore. Every coating and PPF job comes with written warranty terms provided at handover.`,
+        "Bangalore's traffic, road debris, dust, hard water and changing weather can gradually affect your vehicle's paint and appearance. " +
+          "Choosing the right protection and maintenance solutions can help preserve its finish.",
+      ) +
+      p(
+        "P91 Car Care brings together professional workmanship, established automotive protection products and transparent warranty information to help customers make informed decisions.",
       ) +
       `<p><a href="/contact" ${GREEN_LINK}>Find the studio →</a></p>` +
       p("02 / What we do") +
-      h2("Protection. Finish. Care.") +
-      `<ul>${whatWeDo.map((s) => `<li><a href="${e(s.href)}" ${GREEN_LINK}>${e(s.name)}</a></li>`).join("")}</ul>` +
-      p("Film, coating and care, all done in-studio in Adugodi.") +
+      h2("Our Car Protection and Detailing Services") +
+      `<ul>${whatWeDo.map((s) => `<li><a href="${e(s.href)}" ${GREEN_LINK}>${e(s.name)}</a>: ${e(s.body)}</li>`).join("")}</ul>` +
       p("Popular packages") +
       `<ul>${HOME_PACKAGE_LINKS.map((l) => `<li><a href="${e(l.href)}" ${GREEN_LINK}>${e(l.label)}</a></li>`).join("")}</ul>` +
       `<p><a href="/services" ${GREEN_LINK}>Explore services →</a></p>` +
@@ -364,18 +361,33 @@ export function homePageContent(page: StaticSeoPage): string {
       howItWorksContent() +
       reviewsContent() +
       p("04 / Why P91") +
-      `<ul><li>Written warranty: on every coating and PPF job</li><li>Same-day service: most detailing finished the day you book</li><li>Pickup &amp; drop: available across Bangalore at cost</li></ul>` +
+      h2("Why Choose P91 Car Care?") +
+      ul([
+        "Established automotive protection brands, including STEK, Nasiol and P91 Premium PPF.",
+        "Professional surface preparation and installation procedures.",
+        "Transparent, vehicle-specific package options.",
+        "Written warranty terms for PPF and ceramic coating installations.",
+        "Previous installation projects available for customers to explore.",
+        "Convenient studio location in Adugodi, Bangalore.",
+      ]) +
+      h2("Trusted Products. Professional Application.") +
+      p("The quality of automotive protection depends on both the product and its installation. Our approach focuses on selecting suitable products, preparing the vehicle correctly and inspecting the finish before handover.") +
+      p("Explore our previous work featuring vehicles such as the Toyota Vellfire, Nissan GT-R, Range Rover Evoque and Toyota Innova Hycross.") +
       p("The brands behind our work") +
       brands +
       p(`${WARRANTY_HANDOVER_LINE} ${WARRANTY_BATCH_LINE}`) +
+      h2("Car Detailing Near Koramangala, HSR Layout and Shanti Nagar") +
+      p("Located in Adugodi, P91 Car Care serves vehicle owners from Koramangala, HSR Layout, Shanti Nagar, BTM Layout, Jayanagar and other areas of Bengaluru.") +
+      p("Whether you have recently purchased a new car or want to restore the appearance of your existing vehicle, our team can help you select a suitable protection package.") +
       p("Questions") +
       h2(HOME_FAQ_HEADING) +
       faqList(HOME_FAQS.map((f) => ({ question: f.question, answer: f.answer }))) +
       `<p>More answers on PPF, ceramic coating, detailing and warranties are in our full <a href="/faq" ${GREEN_LINK}>FAQ</a>.</p>` +
       h2("Guides from the studio") +
       `<ul>${BLOG_POSTS.slice(0, 3).map((post) => `<li><a href="/blog/${e(post.slug)}" ${GREEN_LINK}>${e(post.title)}</a> ${e(post.excerpt ?? "")}</li>`).join("")}</ul>` +
-      p("Visit us") +
-      visitStudioContent(),
+      visitStudioContent("Visit P91 Car Care") +
+      h2("Protect Your Car. Preserve Its Finish.") +
+      p("Book your car care appointment today."),
   );
 }
 
@@ -399,6 +411,31 @@ const GUIDE_OPTION_TITLES: Record<string, string> = {
   "interior-detailing-service": "Interior Rejuvenation Service",
 };
 
+/** One written section (heading, paragraphs, bullets, sub-headings, links) as plain HTML. */
+function guideSectionHtml(sec: SeoPageSection): string {
+  return (
+    h2(sec.heading) +
+    (sec.paragraphs || []).map(p).join("") +
+    ul(sec.bullets || []) +
+    (sec.closing || []).map(p).join("") +
+    (sec.subsections || []).map((sub) => `<h3>${e(sub.heading)}</h3>${p(sub.body)}${ul(sub.bullets || [])}${sub.note ? p(sub.note) : ""}`).join("") +
+    ((sec.links || []).length
+      ? `<p>${sec.links!.map((l) => `<a href="${e(l.href)}" style="color:#4ade80">${e(l.label)}</a>`).join(" · ")}</p>`
+      : "")
+  );
+}
+
+/** The closing call to action as plain HTML. In-page "#" links are left out: they point at nothing a crawler can open. */
+function guideCtaHtml(cta: SeoPageCta): string {
+  const links = cta.buttons.filter((b) => !b.href.startsWith("#"));
+  return (
+    h2(cta.heading) +
+    cta.paragraphs.map(p).join("") +
+    p("Call or WhatsApp: +91 74066 19191") +
+    (links.length ? `<ul>${links.map((b) => `<li><a href="${e(b.href)}" style="color:#4ade80">${e(b.label)}</a></li>`).join("")}</ul>` : "")
+  );
+}
+
 /** /services/:slug — the local guide pages (lib/seo-pages.ts). */
 export function seoGuideContent(page: SeoPage): string {
   const ctx = page.context;
@@ -409,16 +446,19 @@ export function seoGuideContent(page: SeoPage): string {
   )
     .map((o) => `<li><a href="${e(o.href)}" style="color:#4ade80">${e(o.label)}</a></li>`)
     .join("");
+  const sectionHtml = guideSectionHtml;
+  const cta = page.closingCta;
   return shell(
     h1(page.h1) +
       p(page.lede) +
-      h2("What the service includes") +
-      ul(page.includes || []) +
-      h2(ctx.heading) +
-      (ctx.paragraphs || []).map(p).join("") +
-      ul(ctx.bullets || []) +
+      (page.ledeExtra || []).map(p).join("") +
+      // A page with its own sections lists its "why choose" bullets there, so the short list is not repeated.
+      (page.sections ? "" : h2("What the service includes") + ul(page.includes || [])) +
+      sectionHtml(ctx) +
+      (page.sections || []).map(sectionHtml).join("") +
       (options ? h2(`All ${page.crumb} options`) + `<ul>${options}</ul>` : "") +
       (page.faqs?.length ? h2("Frequently asked") + faqList(page.faqs) : "") +
+      (cta ? guideCtaHtml(cta) : "") +
       howItWorksContent() +
       visitStudioContent(),
   );
@@ -457,14 +497,19 @@ export function blogPostContent(post: BlogPost): string {
 
 /** /blog and /blog/category/:slug — the listing, as the page words it. */
 export function blogListContent(posts: BlogPost[], category?: string): string {
-  const heading = category ? `${category} guides` : "Guides from the studio";
+  const heading = category ? `${category} guides` : BLOG_INDEX_H1;
   const intro = category
-    ? `Everything we have written on ${category.toLowerCase()}, for Bangalore conditions.`
-    : "Straight answers to what customers ask us most, written for Bangalore traffic, water and weather.";
+    ? p(`Everything we have written on ${category.toLowerCase()}, for Bangalore conditions.`)
+    : BLOG_INDEX_INTRO.map(p).join("");
   const items = posts
     .map((post) => `<li><a href="/blog/${e(post.slug)}" style="color:#4ade80">${e(post.title)}</a>: ${e(post.excerpt)}</li>`)
     .join("");
-  return shell(h1(heading) + p(intro) + `<ul>${items}</ul>`);
+  const topics = category
+    ? ""
+    : h2(BLOG_INDEX_TOPICS_HEADING) +
+      BLOG_INDEX_TOPICS.map((t) => `<h3>${e(t.heading)}</h3>${p(t.body)}`).join("") +
+      p(BLOG_INDEX_CLOSING);
+  return shell(h1(heading) + intro + `<ul>${items}</ul>` + topics);
 }
 
 /** /ppf, /ceramic-coating/car, /ceramic-coating/bike — no prices (they load live). */
@@ -485,10 +530,15 @@ export function landingPageContent(page: LandingPage): string {
     ? h2("Learn more about vehicle protection") +
       `<ul>${posts.map((post) => `<li><a href="/blog/${e(post.slug)}" style="color:#4ade80">${e(post.title)}</a> ${e(post.excerpt ?? "")}</li>`).join("")}</ul>`
     : "";
+  const own = page.contentSections || [];
+  const ownCta = page.closingCta;
   return shell(
     h1(page.h1) +
       p(page.lede) +
       (benefits ? h2(page.benefitsHeading) + benefits : "") +
+      own.map(guideSectionHtml).join("") +
+      (page.contentFaqs?.length ? h2("Frequently asked questions") + faqList(page.contentFaqs) : "") +
+      (ownCta ? guideCtaHtml(ownCta) : "") +
       (page.packageComparison ? h2(PPF_STATEMENT.heading) + p(PPF_STATEMENT.body) : "") +
       steps +
       h2(LANDING_PHOTOS_HEADING) +
