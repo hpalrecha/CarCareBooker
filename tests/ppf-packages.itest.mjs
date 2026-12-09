@@ -111,10 +111,10 @@ describe('/ppf served HTML', { skip: !built ? 'run `npm run build` first' : fals
     const main = (html.match(/<main[\s\S]*<\/main>/i) || [''])[0];
     const iPackages = main.indexOf('Choose your PPF package');
     assert.ok(iPackages > 0);
-    assert.ok(iPackages < main.indexOf('Frequently asked questions'));
+    assert.ok(iPackages < main.indexOf('Frequently Asked Questions'));
     const text = mainText(html);
     assert.ok(!/50% OFF|% OFF/i.test(text));
-    assert.ok(!/same-day/i.test(text.slice(text.indexOf('Choose your PPF package'), text.indexOf('Frequently asked questions'))));
+    assert.ok(!/same-day/i.test(text.slice(text.indexOf('Choose your PPF package'), text.indexOf('Frequently Asked Questions'))));
   });
 
   test('/ppf stays self-canonical, index,follow, with one H1 and the FAQ schema still present', async () => {

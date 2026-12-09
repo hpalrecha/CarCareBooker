@@ -659,7 +659,7 @@ export default function CampaignLanding({ path }: CampaignLandingProps) {
         <section className="section">
           <div className="wrap narrow">
             <div className="section-head">
-              <h2>Common questions</h2>
+              <h2>{page.contentFaqs ? "Frequently Asked Questions" : "Common questions"}</h2>
             </div>
             {/* Native <details>/<summary>, collapsed by default — same accordion as
                 service-landing.tsx and ppf-ceramic-landing.tsx (.lp-faq CSS, incl. the

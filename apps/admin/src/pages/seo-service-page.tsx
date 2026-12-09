@@ -428,7 +428,7 @@ export default function SeoServicePage() {
       <section className="section">
         <div className="wrap narrow">
           <div className="prose">
-            <h2>Frequently asked</h2>
+            <h2>Frequently Asked Questions</h2>
             {/* Native <details>/<summary>, collapsed by default — same accordion as
                 service-landing.tsx and ppf-ceramic-landing.tsx (.lp-faq CSS, incl. the
                 summary/+ icon rules). Collapsed is still fully crawlable: unlike a

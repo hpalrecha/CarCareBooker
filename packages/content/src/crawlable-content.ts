@@ -457,7 +457,7 @@ export function seoGuideContent(page: SeoPage): string {
       sectionHtml(ctx) +
       (page.sections || []).map(sectionHtml).join("") +
       (options ? h2(`All ${page.crumb} options`) + `<ul>${options}</ul>` : "") +
-      (page.faqs?.length ? h2("Frequently asked") + faqList(page.faqs) : "") +
+      (page.faqs?.length ? h2("Frequently Asked Questions") + faqList(page.faqs) : "") +
       (cta ? guideCtaHtml(cta) : "") +
       howItWorksContent() +
       visitStudioContent(),
@@ -537,7 +537,7 @@ export function landingPageContent(page: LandingPage): string {
       p(page.lede) +
       (benefits ? h2(page.benefitsHeading) + benefits : "") +
       own.map(guideSectionHtml).join("") +
-      (page.contentFaqs?.length ? h2("Frequently asked questions") + faqList(page.contentFaqs) : "") +
+      (page.contentFaqs?.length ? h2("Frequently Asked Questions") + faqList(page.contentFaqs) : "") +
       (ownCta ? guideCtaHtml(ownCta) : "") +
       (page.packageComparison ? h2(PPF_STATEMENT.heading) + p(PPF_STATEMENT.body) : "") +
       steps +
