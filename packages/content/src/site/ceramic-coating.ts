@@ -1,5 +1,5 @@
 import type { ServiceContent } from "./types.ts";
-import { seoPage, seoFaq, hubFaq } from "./sources.ts";
+import { seoPage, hubFaq } from "./sources.ts";
 
 /**
  * /services/ceramic-coating. Sources (reshaped, not rewritten):
@@ -104,8 +104,10 @@ export const CERAMIC: ServiceContent = {
       q: "How long does the car stay with you?",
       a: "Approx. 36–48+ hours in the studio, depending on the preparation required. Paint correction is the slow part. The coating itself goes on quickly, but it needs to cure properly before the car goes back out.",
     },
-    seoFaq("ceramic-coating-bangalore", "Is 9H a meaningful number?"),
-    seoFaq("ceramic-coating-bangalore", "Can I wash the car normally afterwards?"),
+    // Carried verbatim from seo-pages.ts ceramic-coating-bangalore as it stood before c7582cc replaced that FAQ set.
+    { q: "Is 9H a meaningful number?", a: "Not really. It comes from a pencil hardness test on a flat panel and says little about scratches on a real car. Judge a coating by its warranty and by who is installing it." },
+    // Carried verbatim from seo-pages.ts ceramic-coating-bangalore as it stood before c7582cc replaced that FAQ set.
+    { q: "Can I wash the car normally afterwards?", a: "Yes, once it has cured. Use pH-neutral shampoo and dry the car by hand instead of letting it air-dry. The coating helps with hard water, but hard water can still mark it." },
     hubFaq("ceramic-coating", "Is ceramic coating worth it in Bangalore?"),
     hubFaq("ceramic-coating", "What is the difference between car polishing and ceramic coating?"),
     hubFaq("ceramic-coating", "Can ceramic coating prevent hard water stains?"),

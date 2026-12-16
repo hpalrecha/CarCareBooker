@@ -1,5 +1,5 @@
 import type { ServiceContent } from "./types.ts";
-import { seoPage, seoFaq, hubFaq } from "./sources.ts";
+import { seoPage, hubFaq } from "./sources.ts";
 
 /**
  * /services/paint-protection-film/front. Sources (reshaped):
@@ -111,7 +111,8 @@ export const PPF_FRONT: ServiceContent = {
   ],
   faq: [
     hubFaq("paint-protection-film", "Is partial PPF enough for Bangalore driving conditions?"),
-    seoFaq("paint-protection-film-bangalore", "Full body or just the front?"),
+    // Carried verbatim from seo-pages.ts paint-protection-film-bangalore as it stood before c7582cc replaced that FAQ set.
+    { q: "Full body or just the front?", a: "For a daily commute, the front end takes most of the real damage. Full body makes sense if you plan to keep the car for years or sell it at a good price." },
     { q: "Will there be a visible line where the film ends?", a: "On a partial bonnet, yes: the film ends in a cut line across the panel. A full front end covers the whole bonnet, so there is no line on it." },
     { q: "Can I add more panels later?", a: "Yes. Film can be added to other panels at a later visit. The new film meets the old at a panel edge, so plan the first job with that in mind." },
     hubFaq("warranty-and-maintenance", "Can I pressure wash a car with PPF?"),
