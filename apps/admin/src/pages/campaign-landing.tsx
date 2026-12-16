@@ -605,6 +605,7 @@ export default function CampaignLanding({ path }: CampaignLandingProps) {
         const row = service as { whyChoose?: string | null; process?: { title?: string | null; description?: string | null }[] | null };
         const why = row.whyChoose?.trim() ?? "";
         const steps = (row.process ?? []).filter((s) => s?.title?.trim());
+        if (!(why && !isWithheldClaim(why)) && !steps.length) return null;
         return (
         <section className="section lp-tight" data-testid="landing-why">
           <div className="wrap narrow">
