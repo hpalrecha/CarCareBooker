@@ -15,7 +15,8 @@ export default function LazyVideo({
   className,
 }: {
   src: string;
-  poster: string;
+  /** Leave out when a picture already sits underneath: the empty video is transparent until it plays. */
+  poster?: string;
   testId?: string;
   className?: string;
 }) {

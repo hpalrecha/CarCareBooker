@@ -25,6 +25,7 @@ export {
   postsInCategory,
 } from "@p91/content/blog-posts";
 export { SEO_PAGES } from "@p91/content/seo-pages";
+export { GUIDE_IMAGES } from "@/lib/real-service-images";
 export { LANDING_PAGES } from "@p91/content/landing-pages";
 export { BRAND_PAGES } from "@p91/content/brand-pages";
 

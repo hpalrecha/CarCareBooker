@@ -211,7 +211,7 @@ export default function SeoServicePage() {
                 data-testid="img-seo-hero"
               />
               {heroVideo && heroImage && (
-                <LazyVideo className="svc-hero-video" src={heroVideo} poster={heroImage} testId="video-seo-hero" />
+                <LazyVideo className="svc-hero-video" src={heroVideo} testId="video-seo-hero" />
               )}
             </ParallaxFrame>
           )}

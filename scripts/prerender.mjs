@@ -106,6 +106,19 @@ function carouselPreloadTag(dir) {
 }
 
 /**
+ * Preload for a service guide's hero photo (pages/seo-service-page.tsx). Same AVIF widths and sizes as the <picture>
+ * the page renders, so the browser downloads it once, before React has run.
+ */
+function guideHeroPreloadTag(src) {
+  const key = src?.replace("/attached_assets/", "");
+  const entry = key && IMAGE_MANIFEST[key];
+  if (!entry) return undefined;
+  const base = key.replace(/\.[^.]+$/, "");
+  const srcset = entry.widths.map((w) => `/attached_assets/_opt/${base}-${w}.avif ${w}w`).join(", ");
+  return `<link rel="preload" as="image" imagesrcset="${srcset}" imagesizes="(min-width: 861px) 52vw, 92vw" type="image/avif" fetchpriority="high" />`;
+}
+
+/**
  * Resource hints for the lazy campaign-landing route. The route is code-split, so the browser only learns about its chunk
  * (and the dozen small chunks it imports) after index-*.js has run: a two-level request waterfall in front of the first
  * render. Hinting them in the HTML lets them download in parallel with the app entry. Controlled A/B on /ppf (8
@@ -357,6 +370,7 @@ async function main() {
       title: p.title,
       description: p.description,
       content: content.seoGuideContent(p),
+      preloadImage: guideHeroPreloadTag(content.GUIDE_IMAGES[p.slug]?.hero),
       jsonLd: [
         breadcrumbs([
           ["Home", "/"],
