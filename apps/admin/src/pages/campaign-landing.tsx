@@ -30,7 +30,7 @@ import { useQuery } from "@tanstack/react-query";
 import { resolveServiceImage, type ServiceRecord } from "@p91/content/canonical-services";
 import { formatServiceTime } from "@p91/content/service-time";
 import { withCeramicTiming } from "@p91/content/ceramic-timing";
-import { generalPackageFaqs } from "@p91/content/withheld-claims";
+import { generalPackageFaqs, isWithheldClaim } from "@p91/content/withheld-claims";
 import { GuideSections, GuideCta } from "@/components/guide-sections";
 import { withBikeLandingCopy } from "@p91/content/bike-landing-copy";
 import {
@@ -597,6 +597,37 @@ export default function CampaignLanding({ path }: CampaignLandingProps) {
           </div>
         </section>
       )}
+
+      {/* ---------- why and process, from the catalogue row ----------
+          The server HTML already carries these (landingServiceExtras), so the page shows them too.
+          Not on /ppf: its default row is one package of six. */}
+      {!page.packageComparison && service && (() => {
+        const row = service as { whyChoose?: string | null; process?: { title?: string | null; description?: string | null }[] | null };
+        const why = row.whyChoose?.trim() ?? "";
+        const steps = (row.process ?? []).filter((s) => s?.title?.trim());
+        return (
+        <section className="section lp-tight" data-testid="landing-why">
+          <div className="wrap narrow">
+            {why && !isWithheldClaim(why) && (
+              <>
+                <div className="section-head"><h2>Why {service.title.trim()}</h2></div>
+                <p>{why}</p>
+              </>
+            )}
+            {steps.length > 0 && (
+              <>
+                <div className="section-head" style={{ marginTop: 40 }}><h2>How the job works</h2></div>
+                <ol className="lp-steps">
+                  {steps.map((s) => (
+                    <li key={s.title}>{s.description?.trim() ? `${s.title!.trim()}: ${s.description.trim()}` : s.title!.trim()}</li>
+                  ))}
+                </ol>
+              </>
+            )}
+          </div>
+        </section>
+        );
+      })()}
 
       {/* ---------- real photos, from the catalogue record's own image(s) ----------
           Not "recent work" — these are the SAME photo(s) already resolved for the hero
