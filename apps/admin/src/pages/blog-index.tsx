@@ -176,7 +176,7 @@ export default function BlogIndex() {
             >
               <ImageWithFallback
                 src={imageFor(featured)}
-                alt=""
+                alt={featured.title}
                 width={1200}
                 height={750}
                 sizes="(min-width: 880px) 640px, 100vw"
@@ -222,7 +222,7 @@ export default function BlogIndex() {
                   <div className="ed-card-img">
                     <ImageWithFallback
                       src={imageFor(post)}
-                      alt=""
+                      alt={post.title}
                       width={800}
                       height={533}
                       sizes="(min-width: 940px) 360px, (min-width: 620px) 50vw, 100vw"

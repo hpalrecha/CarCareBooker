@@ -676,7 +676,7 @@ export default function Home() {
                   <div className={"ed-brand" + (slug === "p91-premium-ppf" ? " is-own" : "")} key={b.name} data-testid={`brand-${b.name.toLowerCase().replace(/s+/g, "-")}`}>
                     {look && (
                       <Link href={b.href} className="ed-brand-photo" tabIndex={-1} aria-hidden="true">
-                        <ImageWithFallback src={look.src} alt="" sizes="(min-width: 861px) 30vw, 92vw" loading="lazy" />
+                        <ImageWithFallback src={look.src} alt={b.name} sizes="(min-width: 861px) 30vw, 92vw" loading="lazy" />
                       </Link>
                     )}
                     <p className="ed-brand-kind">{look?.kind}</p>

@@ -292,7 +292,7 @@ export default function SeoServicePage() {
                       Book Now
                     </button>
                     <Link href={`/service/${variant.slug}`} className="cta-ghost" data-testid="link-explore-learn-more">
-                      Learn More
+                      Learn More<span className="sr-only"> about {variant.title.trim()}</span>
                     </Link>
                   </div>
                   {variantFeatures.length > 0 && (

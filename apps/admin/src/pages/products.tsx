@@ -52,7 +52,7 @@ export default function Products() {
               <article className="pd-row" key={b.name} id={slug}>
                 {hero && (
                   <Link href={b.href} className="pd-media" tabIndex={-1} aria-hidden="true">
-                    <ImageWithFallback src={hero.src} alt="" sizes="(min-width: 861px) 48vw, 92vw" loading="lazy" />
+                    <ImageWithFallback src={hero.src} alt={b.name} sizes="(min-width: 861px) 48vw, 92vw" loading="lazy" />
                   </Link>
                 )}
                 <div className="pd-copy">
