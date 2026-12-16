@@ -323,7 +323,7 @@ export default function SeoServicePage() {
 
       {/* Every option as a plain link. The tabs above show one option at a time, so without this a
           visitor (or a crawler) sees a link to only one of the pages at once. */}
-      {priceRows.length > 1 && (
+      {optionLinks.length > 0 && (
         <section className="section" id="all-options" data-testid="section-all-options">
           <div className="wrap">
             <div className="section-head">
@@ -360,8 +360,10 @@ export default function SeoServicePage() {
           /service/:slug page for anyone who wants it. */}
       <section className="strip strip-dark" data-testid="section-seo-trust-strip">
         <div className="wrap">
+          {/* A guide without written sections has no other list of what is included, so it shows every item. */}
+          {!page.sections && <h2 style={{ color: "#fff", marginBottom: 24 }}>What the service includes</h2>}
           <div className="row cols-3">
-            {page.includes.slice(0, 3).map((item) => {
+            {(page.sections ? page.includes.slice(0, 3) : page.includes).map((item) => {
               const headline = shortIncluded(item);
               const FeatureIcon = iconForIncluded(item);
               return (

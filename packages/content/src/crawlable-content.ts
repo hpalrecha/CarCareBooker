@@ -145,7 +145,8 @@ function shell(main: string): string {
     `<header><a href="/" style="color:#4ade80">P91 Car Care</a>` +
     `<nav aria-label="Main"> · <a href="/services" style="color:#e5e7eb">Services</a>` +
     ` · <a href="/blog" style="color:#e5e7eb">Blog</a>` +
-    ` · <a href="/contact" style="color:#e5e7eb">Contact</a></nav></header>` +
+    ` · <a href="/contact" style="color:#e5e7eb">Contact</a>` +
+    ` · <a href="/faq" style="color:#e5e7eb">FAQs</a></nav></header>` +
     `<main>${main}</main>` +
     `<footer>${SITE_LINK_BLOCK}<p>P91 Car Care, ${address}, <a href="tel:${e(PHONE)}" style="color:#4ade80">${e(PHONE_DISPLAY)}</a></p></footer>` +
     `</div>`
