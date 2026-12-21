@@ -820,7 +820,6 @@ export default function ServiceLanding() {
                   .map((item, i) => (
                     <li key={i}>{shortIncluded(item)}</li>
                   ))}
-                <li>₹500 voucher on your 2nd visit</li>
               </ul>
 
               <button

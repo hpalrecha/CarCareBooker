@@ -56,9 +56,8 @@ export function bookingIsFreeForRow(input: Parameters<typeof freeBookingSource>[
  * 26%; the Premium rows have none). Until the studio supplies an approved source it is not shown for PPF rows. Every
  * other service keeps its previous price exactly as before; those are listed for the studio in the review report.
  */
-export function showPreviousPrice(service: { slug?: string | null; price?: unknown; originalPrice?: unknown } | null | undefined): boolean {
-  if (!service) return false;
-  if (isPpfService(service.slug)) return false;
-  // Every other service: unchanged (the modal showed whatever previous price the row carries).
-  return Boolean(service.originalPrice);
+export function showPreviousPrice(_service: { slug?: string | null; price?: unknown; originalPrice?: unknown } | null | undefined): boolean {
+  // 21 Dec 2026: no struck-through previous price is shown for any service until the business owner confirms
+  // the original prices are genuine and current. The catalogue `originalPrice` field is left untouched.
+  return false;
 }

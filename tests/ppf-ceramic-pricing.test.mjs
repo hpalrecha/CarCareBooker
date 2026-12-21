@@ -60,7 +60,7 @@ describe('/ppf-ceramic-coating reads the catalogue slugs it is meant to', () => 
   });
 });
 
-describe('resolveCataloguePrice returns the catalogue row, current and struck-through', () => {
+describe('resolveCataloguePrice returns the live catalogue price and no unverified previous price', () => {
   const cases = [
     ['PPF hatchback', 'ppfHatchback', 45000, 85000, 47],
     ['PPF sedan', 'ppfSedan', 55000, 85000, 35],
@@ -68,12 +68,13 @@ describe('resolveCataloguePrice returns the catalogue row, current and struck-th
     ['car ceramic', 'ceramicCar', 5999, 12000, 50],
     ['bike ceramic', 'ceramicBike', 2999, 6000, 50],
   ];
-  for (const [name, key, price, was, off] of cases) {
-    test(`${name}: ${price} was ${was} (${off}% off)`, () => {
+  // 21 Dec 2026: the catalogue originalPrice is not business-confirmed, so it is never returned and no "% OFF" is derived.
+  for (const [name, key, price, was] of cases) {
+    test(`${name}: ${price}, ignoring the unconfirmed previous price ${was}`, () => {
       assert.deepEqual(resolveCataloguePrice(CATALOGUE, PPF_CERAMIC_PRICE_SLUGS[key]), {
         price,
-        originalPrice: was,
-        discountPercent: off,
+        originalPrice: null,
+        discountPercent: 0,
       });
     });
   }
@@ -84,8 +85,8 @@ describe('resolveCataloguePrice returns the catalogue row, current and struck-th
     for (const slug of Object.values(PPF_CERAMIC_PRICE_SLUGS)) {
       assert.deepEqual(resolveCataloguePrice(changed, slug), {
         price: 12345,
-        originalPrice: 67890,
-        discountPercent: 82,
+        originalPrice: null,
+        discountPercent: 0,
       });
     }
   });
@@ -111,9 +112,9 @@ describe('resolveCataloguePrice returns the catalogue row, current and struck-th
     assert.equal(resolveCataloguePrice([{ slug: 'x', price: '0' }], 'x'), null);
   });
 
-  test('"Up to N% OFF" is the largest live saving, 0 when nothing resolved', () => {
+  test('"Up to N% OFF" is 0 while previous prices are unconfirmed, and when nothing resolved', () => {
     const resolved = Object.values(PPF_CERAMIC_PRICE_SLUGS).map((s) => resolveCataloguePrice(CATALOGUE, s));
-    assert.equal(maxDiscountPercent(resolved), 50);
+    assert.equal(maxDiscountPercent(resolved), 0);
     assert.equal(maxDiscountPercent([null, null]), 0);
   });
 });

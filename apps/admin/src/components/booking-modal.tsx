@@ -783,7 +783,7 @@ export default function BookingModal({ service, isOpen, onClose, landingPage, ve
             service page already says all of that; someone who opened this came to pick a
             slot. Every figure below is the same one the old block showed.
           */}
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3" data-testid="booking-summary">
+          <div className={isAnnualPackage ? "grid grid-cols-2 gap-2 sm:grid-cols-3" : "grid grid-cols-2 gap-2"} data-testid="booking-summary">
             <div className="rounded-xl border border-green-500/30 bg-green-500/10 p-3">
               <div className="text-xs text-[var(--txt-2)]">To reserve</div>
               <div className="mt-0.5 text-xl font-bold text-green-600">
@@ -812,15 +812,14 @@ export default function BookingModal({ service, isOpen, onClose, landingPage, ve
                 Paid at the studio{serviceTime ? ` · ${serviceTime}` : ''}
               </div>
             </div>
-            <div className="col-span-2 rounded-xl border border-medium-gray bg-[var(--dark-gray)] p-3 sm:col-span-1">
-              <div className="text-xs text-[var(--txt-2)]">{isAnnualPackage ? 'Valid for' : 'Bonus'}</div>
-              <div className="mt-0.5 text-xl font-bold text-[var(--txt)]">
-                {isAnnualPackage ? '12 months' : '₹500 voucher'}
+            {/* The "₹500 voucher on your 2nd visit" tile is removed until the business owner confirms the offer. */}
+            {isAnnualPackage && (
+              <div className="col-span-2 rounded-xl border border-medium-gray bg-[var(--dark-gray)] p-3 sm:col-span-1">
+                <div className="text-xs text-[var(--txt-2)]">Valid for</div>
+                <div className="mt-0.5 text-xl font-bold text-[var(--txt)]">12 months</div>
+                <div className="text-xs text-[var(--txt-2)]">All services included</div>
               </div>
-              <div className="text-xs text-[var(--txt-2)]">
-                {isAnnualPackage ? 'All services included' : 'On your 2nd visit'}
-              </div>
-            </div>
+            )}
           </div>
 
           {/* Booking Form */}
@@ -1007,20 +1006,20 @@ export default function BookingModal({ service, isOpen, onClose, landingPage, ve
                     {isFreeBooking ? (
                       <>
                         <span className="block sm:hidden">
-                          {bookingMutation.isPending ? "Booking..." : "Book Free + ₹500 Voucher"}
+                          {bookingMutation.isPending ? "Booking..." : "Book Free"}
                         </span>
                         <span className="hidden sm:block">
                           {bookingMutation.isPending
                             ? "Confirming your booking..."
-                            : "Confirm Free Booking + Get FREE ₹500 Voucher"}
+                            : "Confirm Free Booking"}
                         </span>
                       </>
                     ) : service.title === 'Annual Maintenance Package' ? (
                       <span>{bookingMutation.isPending ? "Processing..." : `Pay ₹${bookingAmount} Complete Package`}</span>
                     ) : (
                       <>
-                        <span className="block sm:hidden">Pay ₹{bookingAmount} + FREE Voucher</span>
-                        <span className="hidden sm:block">{bookingMutation.isPending ? "Processing..." : `Pay ₹${bookingAmount} Booking Fee + Get FREE Voucher`}</span>
+                        <span className="block sm:hidden">Pay ₹{bookingAmount}</span>
+                        <span className="hidden sm:block">{bookingMutation.isPending ? "Processing..." : `Pay ₹${bookingAmount} Booking Fee`}</span>
                       </>
                     )}
                   </Button>

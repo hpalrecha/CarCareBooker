@@ -43,12 +43,9 @@ export function resolveCataloguePrice(services: unknown, slug: string): Catalogu
   const price = parseFloat(String(row.price));
   if (!Number.isFinite(price) || price <= 0) return null;
 
-  const was = row.originalPrice == null ? NaN : parseFloat(String(row.originalPrice));
-  // Only a genuine reduction. A struck-through figure equal to the live one invents a saving.
-  if (!Number.isFinite(was) || was <= price) {
-    return { price, originalPrice: null, discountPercent: 0 };
-  }
-  return { price, originalPrice: was, discountPercent: Math.round(((was - price) / was) * 100) };
+  // 21 Dec 2026: the catalogue `originalPrice` is not shown, and no "% OFF" is derived from it, until the business
+  // owner confirms the original prices are genuine and current.
+  return { price, originalPrice: null, discountPercent: 0 };
 }
 
 /** The largest saving among the resolved prices, for the "Up to N% OFF" banner. 0 if none. */

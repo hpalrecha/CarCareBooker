@@ -113,11 +113,6 @@ export default function ServiceDetail() {
               <span data-testid="text-service-duration">{durationText}</span>
             </div>
             <div className="flex items-center space-x-2">
-              {serviceData.originalPrice && (
-                <span className="line-through text-gray-500" data-testid="text-original-price">
-                  ₹{serviceData.originalPrice}
-                </span>
-              )}
               <span className="text-[var(--neon-green)] font-bold text-xl" data-testid="text-current-price">
                 ₹{serviceData.price}
               </span>
@@ -257,9 +252,6 @@ export default function ServiceDetail() {
                 <div className="flex justify-between items-center">
                   <span className="text-gray-400">Price:</span>
                   <div className="text-right">
-                    {serviceData.originalPrice && (
-                      <div className="text-gray-500 line-through text-sm">₹{serviceData.originalPrice}</div>
-                    )}
                     <div className="text-[var(--neon-green)] font-bold text-xl" data-testid="text-sidebar-price">
                       ₹{serviceData.price}
                     </div>
@@ -293,8 +285,8 @@ export default function ServiceDetail() {
               <span className="flex items-center justify-center gap-3 relative z-10">
                 <span className="text-sm sm:text-base font-bold">
                   {offer.free
-                    ? 'Book Free & Get ₹500 Voucher'
-                    : `Pay ₹${slotFeeFor(serviceData.slug, serviceData.price, offer.slotOffer ? offer.slotFee : 299)} & Get FREE Voucher`}
+                    ? 'Book Free'
+                    : `Pay ₹${slotFeeFor(serviceData.slug, serviceData.price, offer.slotOffer ? offer.slotFee : 299)} to Reserve`}
                 </span>
                 <span className="text-lg">🎁</span>
               </span>

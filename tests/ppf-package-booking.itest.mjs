@@ -284,9 +284,9 @@ describe('free-booking scope: the page and the server agree for every row and ev
 });
 
 describe('previous price in the booking modal', () => {
-  test('none of the six PPF rows shows one; every other service is unchanged', () => {
+  test('no service shows one while the original prices are unconfirmed (21 Dec 2026)', () => {
     for (const r of six) assert.equal(showPreviousPrice(r), false, r.slug);
-    assert.equal(showPreviousPrice({ slug: '1-year-ceramic-coating', price: '7500.00', originalPrice: '12000.00' }), true);
+    assert.equal(showPreviousPrice({ slug: '1-year-ceramic-coating', price: '7500.00', originalPrice: '12000.00' }), false);
     assert.equal(showPreviousPrice({ slug: 'car-polishing', price: '2999', originalPrice: null }), false);
     assert.equal(showPreviousPrice({ slug: 'partial-ppf-sedan', price: '30000', originalPrice: '30000' }), false);
     assert.equal(showPreviousPrice(undefined), false);
