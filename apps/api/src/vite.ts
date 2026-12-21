@@ -25,6 +25,7 @@ import { summariseHours } from "../../../packages/content/src/hours-summary";
 import { displayableFaqs, generalPackageFaqs, withholdUnverifiedClaims } from "../../../packages/content/src/withheld-claims";
 import { withBikeLandingCopy } from "../../../packages/content/src/bike-landing-copy";
 import { withCeramicTiming } from "../../../packages/content/src/ceramic-timing";
+import { withoutPublicPrices } from "../../../packages/content/src/public-price-scrub";
 import { SERVICES_SEO } from "../../../packages/content/src/static-seo";
 import { isSpamProductPath } from "./lib/spam-paths";
 import { BRAND_PAGES } from "../../../packages/content/src/brand-pages";
@@ -257,7 +258,7 @@ export function serveStatic(app: Express, distPathOverride?: string) {
           const extras = packages + catalogueExtras;
           if (!extras) return res.sendFile(candidate);
           // The FAQPage JSON-LD uses the same filtered FAQ as the HTML above and the page (lib/withheld-claims.ts).
-          const rowFaqs = catalogueExtras ? withCeramicTiming(landingService as CrawlableService).faq : null;
+          const rowFaqs = catalogueExtras ? withoutPublicPrices(withCeramicTiming(landingService as CrawlableService)).faq : null;
           const faqSchema = catalogueExtras ? faqPageSchema(displayableFaqs(general ? generalPackageFaqs(rowFaqs) : rowFaqs)) : null;
           let html = fs.readFileSync(candidate, "utf8").replace(/<\/main>/, `${extras}</main>`);
           if (faqSchema) {

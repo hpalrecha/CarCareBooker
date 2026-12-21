@@ -32,9 +32,8 @@ export const HOME_FAQS: HomeFaq[] = [
   {
     question: "How much does ceramic coating or PPF cost?",
     answer:
-      "The price depends on your vehicle's body type and the package you choose. Every service " +
-      "page shows the live price for each package, and a free estimate gives you the figure for " +
-      "your car.",
+      "The price depends on your vehicle's body type, the coverage, the material and the condition " +
+      "of the car. Contact the team for a personalised quote for your car.",
   },
   {
     question: "How long does the job take?",

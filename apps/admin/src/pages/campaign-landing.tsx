@@ -30,6 +30,7 @@ import { useQuery } from "@tanstack/react-query";
 import { resolveServiceImage, type ServiceRecord } from "@p91/content/canonical-services";
 import { formatServiceTime } from "@p91/content/service-time";
 import { withCeramicTiming } from "@p91/content/ceramic-timing";
+import { withoutPublicPrices } from "@p91/content/public-price-scrub";
 import { generalPackageFaqs, isWithheldClaim } from "@p91/content/withheld-claims";
 import { GuideSections, GuideCta } from "@/components/guide-sections";
 import { withBikeLandingCopy } from "@p91/content/bike-landing-copy";
@@ -176,7 +177,7 @@ export default function CampaignLanding({ path }: CampaignLandingProps) {
     : bySlug.get(page.primaryServiceSlug ?? "");
   // Confirmed ceramic studio time over the row's stale FAQ answer (lib/ceramic-timing.ts); other rows pass through.
   // The bike page then gets its own FAQ instead of the car-worded one in the row (lib/bike-landing-copy.ts).
-  const service: ServiceRecord | undefined = withBikeLandingCopy(withCeramicTiming(catalogueRow)) ?? undefined;
+  const service: ServiceRecord | undefined = withoutPublicPrices(withBikeLandingCopy(withCeramicTiming(catalogueRow))) ?? undefined;
 
   // The row the booking modal opens with: the package card that was clicked, else the hero selector's service.
   const bookingService: ServiceRecord | undefined = (pkgBooking ? bySlug.get(pkgBooking.slug) : undefined) ?? service;

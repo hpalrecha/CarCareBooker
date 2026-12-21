@@ -174,8 +174,8 @@ export const LANDING_PAGES: LandingPage[] = [
     vehicle: "car",
     title: "Car Ceramic Coating Price in Bangalore | P91 Car Care",
     description:
-      "1-year nano-ceramic coating for cars in Adugodi, Bangalore. See the live price, " +
-      "what the job includes, and book your appointment online.",
+      "1-year nano-ceramic coating for cars in Adugodi, Bangalore. See what the job includes " +
+      "and request a personalised quote for your car.",
     eyebrow: "Ceramic coating · Cars",
     h1: "Ceramic Coating for Your Car",
     lede:
@@ -252,7 +252,7 @@ export const LANDING_PAGES: LandingPage[] = [
     title: "Bike Ceramic Coating in Bangalore | P91 Car Care",
     description:
       "1-year ceramic coating for motorcycles in Adugodi, Bangalore. Tank, fairings and " +
-      "panels. See the live price and book your appointment online.",
+      "panels. Request a personalised quote and book your appointment online.",
     eyebrow: "Ceramic coating · Motorcycles",
     h1: "Ceramic Coating for Your Motorcycle",
     lede:

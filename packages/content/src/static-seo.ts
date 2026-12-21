@@ -56,12 +56,11 @@ export const SERVICES_SEO: StaticSeoPage = {
   title: "All Car Detailing Services in Bangalore | P91 Car Care",
   // Was 228 characters on the page and a different 164-character text in the prerender.
   description:
-    "Every P91 Car Care service with live prices: ceramic coating, PPF, interior and " +
-    "exterior detailing, glass film and headlight restoration in Adugodi.",
+    "Explore P91 Car Care's paint protection film, ceramic coating and detailing services in " +
+    "Bengaluru. Contact our team for a vehicle-specific quote.",
   h1: "All Services",
   lede:
-    "Pick your vehicle and what it needs. Prices and availability are live, " +
-    "the same figures you will see at checkout.",
+    "Pick your vehicle and what it needs. Quotations depend on the vehicle, the coverage, the material, the condition of the car and the work required, so contact our team for a vehicle-specific recommendation.",
 };
 
 export const PRODUCTS_SEO: StaticSeoPage = {

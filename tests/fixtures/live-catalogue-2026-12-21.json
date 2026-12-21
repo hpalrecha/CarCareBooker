@@ -1,0 +1,972 @@
+{
+ "source": "public GET /api/services, 2026-12-21 (text and price fields only)",
+ "records": [
+  {
+   "id": "9be9a48f-4c6b-4b5a-bf15-3824d7ddfe5b",
+   "slug": "1-year-bike-ceramic-coating",
+   "title": "1 Year Bike Ceramic Coating ",
+   "description": "Protect your motorcycle with our premium 1-Year Bike Ceramic Coating. Its hydrophobic layer makes water bead off instantly, so your bike stays cleaner between washes and keeps a deep, mirror-like gloss for a full year.",
+   "heroSubtitle": "",
+   "whyChoose": "Our 1-Year Bike Ceramic Coating is a complete transformation for your motorcycle. Using advanced nanotechnology, the coating bonds at a molecular level with the paint on your fuel tank, fairings and body panels, creating an invisible shield that repels water, dirt and road grime. Unlike traditional wax that lasts weeks, the ceramic coating provides 12 months of continuous protection with minimal maintenance. The deep gloss enhancement keeps every painted surface looking showroom-fresh.",
+   "whatIncluded": [
+    "✓ Complete paint decontamination and correction before coating",
+    "✓ Multi-stage clay bar treatment to remove embedded contaminants",
+    "✓ Machine polishing to reduce light scratches and swirl marks",
+    "✓ Iron remover treatment for deep cleaning",
+    "✓ Hydrophobic technology - water beads off instantly",
+    "✓ UV protection to prevent paint fading and oxidation",
+    "✓ Enhanced gloss and depth of colour on every painted surface",
+    "✓ 12-month durability with proper maintenance",
+    "✓ Post-application care kit and maintenance guide included"
+   ],
+   "process": [
+    {
+     "step": 1,
+     "title": "Thorough Washing & Decontamination",
+     "description": "We start with a complete foam wash to remove surface dirt, followed by a clay bar treatment to eliminate embedded contaminants, tar, and industrial fallout that regular washing can't remove."
+    },
+    {
+     "step": 2,
+     "title": "Iron Remover Treatment",
+     "description": "Application of professional iron remover to dissolve metallic particles and brake dust that have bonded to your paint surface, ensuring a perfectly clean base for coating."
+    },
+    {
+     "step": 3,
+     "title": "Paint Correction & Polishing",
+     "description": "Using professional-grade polishing machines, we remove minor scratches, swirl marks, and oxidation. This step is crucial for achieving that perfect mirror-like finish under the ceramic coating."
+    },
+    {
+     "step": 4,
+     "title": "Surface Preparation & Panel Wipe",
+     "description": "The paint is thoroughly wiped down with isopropyl alcohol-based panel wipe to remove any oils, polishing residue, or contaminants that could affect coating adhesion."
+    },
+    {
+     "step": 5,
+     "title": "Ceramic Coating Application",
+     "description": ""
+    },
+    {
+     "step": 6,
+     "title": "Curing & Final Inspection",
+     "description": "The coating is left to cure properly in our controlled environment. After curing, we perform a detailed inspection and water bead test to ensure perfect application and coverage."
+    }
+   ],
+   "faq": [
+    {
+     "answer": "Our 1-Year Ceramic Coating is engineered to last 12 months with proper care and maintenance. Following the care instructions we provide will ensure maximum durability.",
+     "question": "How long does the ceramic coating last?"
+    },
+    {
+     "answer": "Maintenance is simple: use pH-neutral bike shampoo, avoid automatic washes with harsh brushes, and use microfiber towels for drying. We provide a detailed maintenance guide and care kit to help you preserve the coating's performance.",
+     "question": "How should I maintain the coating?"
+    },
+    {
+     "answer": "Yes! Ceramic coating works on all paint colours and paint types. However, we perform paint correction first to ensure your bike looks its best before coating. Even older bikes can achieve stunning results.",
+     "question": "Can ceramic coating be applied to any motorcycle?"
+    },
+    {
+     "answer": "Approx. 36–48 hours in the studio.",
+     "question": "How long does the application process take?"
+    },
+    {
+     "answer": "After 12 months, you can opt for a reapplication to maintain protection. The coating degrades gradually, so you'll still have some protection beyond the 1-year mark, but a fresh coat restores full protection and shine.",
+     "question": "What happens after 1 year?"
+    }
+   ],
+   "price": "3999.00",
+   "originalPrice": "6000.00",
+   "discountText": "Limited Time - 50% OFF!",
+   "duration": 2880,
+   "durationText": null,
+   "images": [
+    "/attached_assets/services/bike-ceramic-coating-1-year.webp?v2"
+   ],
+   "metaTitle": "1 Year Bike Ceramic Coating - Motorcycle Paint Protection | P91 Car Care Bangalore",
+   "metaDescription": "Protect your motorcycle with our 1-Year Bike Ceramic Coating at just ₹2,999 (50% off). Hydrophobic protection, UV resistance and a mirror-like gloss on tank, fairings and body panels. Book now at P91 Car Care, Bangalore!",
+   "isActive": true,
+   "maxBookingsPerSlot": 3,
+   "ctaText": "Get Protected Now",
+   "urgencyText": "Limited slots available - Book within 48 hours!",
+   "guaranteeText": "100% Satisfaction Guaranteed - If you're not completely amazed by the results, we'll make it right. Our ceramic coating comes with a 1-year performance warranty."
+  },
+  {
+   "id": "f59283ae-fae1-43a2-a03a-cc0a80cf4a38",
+   "slug": "1-year-ceramic-coating",
+   "title": "1 Year Ceramic Coating",
+   "description": "Transform your car with our premium 1-Year Ceramic Coating that provides unmatched protection against UV rays, scratches, dirt, and environmental contaminants.",
+   "heroSubtitle": "",
+   "whyChoose": "Our 1-Year Ceramic Coating is not just a protective layer—it's a complete transformation for your vehicle. Using advanced nanotechnology, this coating bonds at a molecular level with your car's paint, creating an invisible shield that repels water, dirt, and contaminants. Unlike traditional wax that lasts weeks, our ceramic coating provides 12 months of continuous protection with minimal maintenance. Plus, the deep gloss enhancement gives your vehicle a showroom-worthy shine every single day.",
+   "whatIncluded": [
+    "✓ Complete paint correction and decontamination before coating",
+    "✓ Multi-stage clay bar treatment to remove embedded contaminants",
+    "✓ Machine polishing to remove minor scratches and swirl marks",
+    "✓ Iron remover treatment for deep cleaning",
+    "✓ Hydrophobic technology - water beads off instantly",
+    "✓ UV protection to prevent paint fading and oxidation",
+    "✓ Enhanced gloss and depth of color",
+    "✓ 12-month durability with proper maintenance",
+    "✓ Post-application care kit and maintenance guide included"
+   ],
+   "process": [
+    {
+     "step": 1,
+     "title": "Thorough Washing & Decontamination",
+     "description": "We start with a complete foam wash to remove surface dirt, followed by a clay bar treatment to eliminate embedded contaminants, tar, and industrial fallout that regular washing can't remove."
+    },
+    {
+     "step": 2,
+     "title": "Iron Remover Treatment",
+     "description": "Application of professional iron remover to dissolve metallic particles and brake dust that have bonded to your paint surface, ensuring a perfectly clean base for coating."
+    },
+    {
+     "step": 3,
+     "title": "Paint Correction & Polishing",
+     "description": "Using professional-grade polishing machines, we remove minor scratches, swirl marks, and oxidation. This step is crucial for achieving that perfect mirror-like finish under the ceramic coating."
+    },
+    {
+     "step": 4,
+     "title": "Surface Preparation & Panel Wipe",
+     "description": "The paint is thoroughly wiped down with isopropyl alcohol-based panel wipe to remove any oils, polishing residue, or contaminants that could affect coating adhesion."
+    },
+    {
+     "step": 5,
+     "title": "Ceramic Coating Application",
+     "description": ""
+    },
+    {
+     "step": 6,
+     "title": "Curing & Final Inspection",
+     "description": "The coating is left to cure properly in our controlled environment. After curing, we perform a detailed inspection and water bead test to ensure perfect application and coverage."
+    }
+   ],
+   "faq": [
+    {
+     "answer": "Our 1-Year Ceramic Coating is engineered to last 12 months with proper care and maintenance. Following the care instructions we provide will ensure maximum durability.",
+     "question": "How long does the ceramic coating last?"
+    },
+    {
+     "answer": "Maintenance is simple: use pH-neutral car shampoo, avoid automatic car washes with harsh brushes, and use microfiber towels for drying. We provide a detailed maintenance guide and care kit to help you preserve the coating's performance.",
+     "question": "How should I maintain the coating?"
+    },
+    {
+     "answer": "Yes! Ceramic coating works on all car colors and paint types. However, we perform paint correction first to ensure your car looks its best before coating. Even older cars can achieve stunning results.",
+     "question": "Can ceramic coating be applied to any car?"
+    },
+    {
+     "answer": "Approx. 36–48+ hours in the studio, depending on the preparation required.",
+     "question": "How long does the application process take?"
+    },
+    {
+     "answer": "After 12 months, you can opt for a reapplication to maintain protection. The coating degrades gradually, so you'll still have some protection beyond the 1-year mark, but a fresh coat restores full protection and shine.",
+     "question": "What happens after 1 year?"
+    }
+   ],
+   "price": "7500.00",
+   "originalPrice": "12000.00",
+   "discountText": "Limited Time - 50% OFF!",
+   "duration": 1440,
+   "durationText": "36-48+ hrs",
+   "images": [
+    "/attached_assets/services/car-ceramic-coating-1-year.webp?v2",
+    "/attached_assets/ceramic-coating-in-Attention-2-Detail-Griffith-In_1759817905445.webp",
+    "/attached_assets/Super-Easy-to-Apply-36-1024x420_1759817529138.png"
+   ],
+   "metaTitle": "1 Year Ceramic Coating - Professional Paint Protection | P91 Car Care Bangalore",
+   "metaDescription": "Protect your car with our premium 1-Year Ceramic Coating at just ₹5,999 (50% off). Get hydrophobic protection, UV resistance, and mirror-like shine. Book now at P91 Car Care, Bangalore!",
+   "isActive": true,
+   "maxBookingsPerSlot": 3,
+   "ctaText": "Get Protected Now",
+   "urgencyText": "Limited slots available - Book within 48 hours!",
+   "guaranteeText": "100% Satisfaction Guaranteed - If you're not completely amazed by the results, we'll make it right. Our ceramic coating comes with a 1-year performance warranty."
+  },
+  {
+   "id": "685970ea-b7fe-4965-878a-8fc3a6035d06",
+   "slug": "annual-maintenance-package",
+   "title": "Annual Maintenance Package",
+   "description": "Complete yearly car care package with 6 car washes, 2 interior rejuvenation sessions, and 1 exterior restoration. Best value for year-round car maintenance!",
+   "heroSubtitle": "Complete yearly car care for ₹18,000. Drive fresh all year with P91 Car Care!",
+   "whyChoose": null,
+   "whatIncluded": [
+    "6 Car Washes across the year",
+    "2 Interior Rejuvenation sessions",
+    "1 Exterior Restoration session",
+    "Serviced every 4 months, valid for 1 year"
+   ],
+   "process": null,
+   "faq": null,
+   "price": "9999.00",
+   "originalPrice": "18000.00",
+   "discountText": "6 Car Washes + 2 Interior Rejuvenation + 1 Exterior Restoration — Serviced Every 4 Months, For 1 Year",
+   "duration": 240,
+   "durationText": null,
+   "images": [
+    "/attached_assets/services/annual-maintenance-package.webp"
+   ],
+   "metaTitle": "Annual Maintenance Package - ₹18,000 | P91 Car Care",
+   "metaDescription": "Complete annual car maintenance package for ₹18,000. Includes 6 car washes, 2 interior rejuvenation sessions, and 1 exterior restoration with pickup service.",
+   "isActive": true,
+   "maxBookingsPerSlot": 3,
+   "ctaText": "Get This Deal Now!",
+   "urgencyText": null,
+   "guaranteeText": null
+  },
+  {
+   "id": "d5e11a48-afe4-4757-9796-a98322ac5bf2",
+   "slug": "exterior-detailing-hard-water-new",
+   "title": "Exterior Detailing with Hard Water Spot Removal",
+   "description": "Comprehensive exterior detailing service that removes stubborn hard water spots, restores paint shine, and provides protection against environmental contaminants. Transform your vehicle exterior completely.",
+   "heroSubtitle": "",
+   "whyChoose": "Transform your vehicles exterior with our comprehensive detailing service. We specialize in removing tough hard water spots and mineral deposits that regular washing cannot handle, restoring your cars original shine.",
+   "whatIncluded": [
+    "Complete exterior wash and decontamination",
+    "Hard water spot removal treatment",
+    "Paint correction and polishing",
+    "Protective wax application",
+    "Tire and wheel deep cleaning",
+    "Chrome and trim restoration",
+    "Paint protection for lasting shine"
+   ],
+   "process": [],
+   "faq": [],
+   "price": "3500.00",
+   "originalPrice": null,
+   "discountText": "",
+   "duration": 720,
+   "durationText": "12-18 hrs",
+   "images": [
+    "/attached_assets/services/exterior-detailing-hard-water-spot-removal.webp"
+   ],
+   "metaTitle": "",
+   "metaDescription": "",
+   "isActive": true,
+   "maxBookingsPerSlot": 3,
+   "ctaText": "Book Now",
+   "urgencyText": "",
+   "guaranteeText": ""
+  },
+  {
+   "id": "d7fae6bd-fbf4-445f-8faa-e67d8461fbdc",
+   "slug": "headlight-restoration-both",
+   "title": "Headlight Restoration - Both Lights",
+   "description": "Professional headlight restoration service for both headlights. Our advanced restoration process removes yellowing, oxidation, and cloudiness, dramatically improving your night-time visibility and vehicle appearance.",
+   "heroSubtitle": null,
+   "whyChoose": "Restore both your headlights to like-new condition with our professional restoration service. We use advanced techniques to remove years of oxidation and yellowing, dramatically improving your night-time visibility and vehicle safety.",
+   "whatIncluded": [
+    "Complete headlight cleaning and deoxidation for both lights",
+    "UV protection coating application",
+    "Professional grade restoration compounds",
+    "Improved visibility and safety",
+    "Enhanced vehicle appearance",
+    "6-month warranty on restoration"
+   ],
+   "process": null,
+   "faq": null,
+   "price": "1499.00",
+   "originalPrice": "3000.00",
+   "discountText": null,
+   "duration": 240,
+   "durationText": null,
+   "images": [
+    "/attached_assets/services/headlight-restoration-both-lights.webp"
+   ],
+   "metaTitle": null,
+   "metaDescription": null,
+   "isActive": true,
+   "maxBookingsPerSlot": 3,
+   "ctaText": "Book Now",
+   "urgencyText": null,
+   "guaranteeText": null
+  },
+  {
+   "id": "43f050c6-488b-4657-9458-99d23364c72a",
+   "slug": "interior-detailing-service",
+   "title": "Interior Rejuvenation Service",
+   "description": "Complete interior cleaning and restoration service that deep cleans every surface, removes stains, and leaves your car interior looking and smelling fresh like new.",
+   "heroSubtitle": null,
+   "whyChoose": "Deep clean and restore your vehicles interior to showroom condition. Our thorough process tackles everything from fabric stains to leather conditioning, making your car feel brand new inside.",
+   "whatIncluded": [
+    "Complete vacuum of seats, carpets, and crevices",
+    "Fabric and upholstery deep cleaning",
+    "Leather cleaning and conditioning",
+    "Dashboard and console detailing",
+    "Door panel and trim cleaning",
+    "Stain removal treatment",
+    "Air freshening treatment",
+    "UV protection for plastics"
+   ],
+   "process": null,
+   "faq": null,
+   "price": "3500.00",
+   "originalPrice": "6500.00",
+   "discountText": null,
+   "duration": 1440,
+   "durationText": "18-36 hrs",
+   "images": [
+    "/attached_assets/services/interior-detailing-service.webp"
+   ],
+   "metaTitle": null,
+   "metaDescription": null,
+   "isActive": true,
+   "maxBookingsPerSlot": 3,
+   "ctaText": "Book Now",
+   "urgencyText": null,
+   "guaranteeText": null
+  },
+  {
+   "id": "ppf-hatchback",
+   "slug": "ppf-hatchback",
+   "title": "P91 PPF Basic - Hatchback",
+   "description": "Complete Paint Protection Film coverage for hatchback vehicles. Our premium PPF protects your car from stone chips, scratches, bird droppings, and UV damage while maintaining the original paint finish.",
+   "heroSubtitle": "Premium protection at half the price",
+   "whyChoose": "Paint protection film puts a clear urethane layer between your hatchback and the road. The bonnet, bumper and mirror backs take the constant low-level impacts of city and highway driving, and the film absorbs them instead of the clearcoat. Light scratching from washing and drying collects in the film, so the panel underneath stays in the condition it was in when the film went on. The film is optically clear, so the colour and gloss you see are still your own paint. Factory paint is only original once; fitting film over it protects that finish rather than repairing it later.",
+   "whatIncluded": [
+    "Full body PPF coverage",
+    "Self-healing technology",
+    "5-year warranty",
+    "Stone chip protection",
+    "UV protection",
+    "Hydrophobic coating"
+   ],
+   "process": [
+    {
+     "step": 1,
+     "title": "Book online and bring the car to our Adugodi studio",
+     "description": "Choose your body type and book a slot on this page. The work is done at our studio in Adugodi, Bangalore."
+    },
+    {
+     "step": 2,
+     "title": "Paint inspection",
+     "description": "We inspect the paint before anything is fitted, so the starting condition is clear."
+    },
+    {
+     "step": 3,
+     "title": "Full decontamination",
+     "description": "The car is washed and decontaminated so the film goes onto a clean surface."
+    },
+    {
+     "step": 4,
+     "title": "Film cut and fitted panel by panel",
+     "description": "The film is cut and fitted one panel at a time."
+    },
+    {
+     "step": 5,
+     "title": "Final inspection",
+     "description": "Every panel is checked before the car is handed over."
+    },
+    {
+     "step": 6,
+     "title": "Handover with written warranty terms",
+     "description": "You receive the warranty terms in writing when you collect the car."
+    }
+   ],
+   "faq": [
+    {
+     "answer": "This package lists: Full body PPF coverage; Self-healing technology; 5-year warranty; Stone chip protection; UV protection; Hydrophobic coating. It is fitted to a hatchback at our studio in Adugodi, Bangalore.",
+     "question": "What does P91 PPF Basic - Hatchback cover?"
+    },
+    {
+     "answer": "This package lists a 5-year warranty. Warranty on any job is the film manufacturer's, issued in writing at handover.",
+     "question": "What warranty comes with it?"
+    },
+    {
+     "answer": "The catalogue lists 2-3 days for this package at our Adugodi studio.",
+     "question": "How long does it take?"
+    },
+    {
+     "answer": "At our studio: 49, 13th Cross, Ayappa Garden, Adugodi, Bengaluru 560030. Call +91 74066 19191 if you need directions or want to check a slot.",
+     "question": "Where is the work done?"
+    },
+    {
+     "answer": "Paint protection film is a physical film that absorbs stone chips and washing marks. Ceramic coating is a liquid layer that adds gloss and repels water and dirt. Our guide \"PPF vs Ceramic Coating\" at /blog/ppf-vs-ceramic-coating-bangalore compares the two for Bangalore conditions.",
+     "question": "How is paint protection film different from ceramic coating?"
+    }
+   ],
+   "price": "50000.00",
+   "originalPrice": "85000.00",
+   "discountText": "50% OFF",
+   "duration": 4320,
+   "durationText": "2-3 days",
+   "images": [
+    "/attached_assets/services/p91-full-ppf-hatchback.webp"
+   ],
+   "metaTitle": "",
+   "metaDescription": "",
+   "isActive": true,
+   "maxBookingsPerSlot": 3,
+   "ctaText": "Book Now",
+   "urgencyText": "",
+   "guaranteeText": ""
+  },
+  {
+   "id": "ppf-suv",
+   "slug": "ppf-suv",
+   "title": "P91 PPF Basic - SUV",
+   "description": "Complete Paint Protection Film coverage for SUV and larger vehicles. Our premium PPF protects your car from stone chips, scratches, bird droppings, and UV damage while maintaining the original paint finish.",
+   "heroSubtitle": "Premium protection at half the price",
+   "whyChoose": "Paint protection film puts a clear urethane layer between your SUV and the road. The bonnet, bumper and mirror backs take the constant low-level impacts of city and highway driving, and the film absorbs them instead of the clearcoat. Light scratching from washing and drying collects in the film, so the panel underneath stays in the condition it was in when the film went on. The film is optically clear, so the colour and gloss you see are still your own paint. Factory paint is only original once; fitting film over it protects that finish rather than repairing it later.",
+   "whatIncluded": [
+    "Full body PPF coverage",
+    "Self-healing technology",
+    "5-year warranty",
+    "Stone chip protection",
+    "UV protection",
+    "Hydrophobic coating"
+   ],
+   "process": [
+    {
+     "step": 1,
+     "title": "Book online and bring the car to our Adugodi studio",
+     "description": "Choose your body type and book a slot on this page. The work is done at our studio in Adugodi, Bangalore."
+    },
+    {
+     "step": 2,
+     "title": "Paint inspection",
+     "description": "We inspect the paint before anything is fitted, so the starting condition is clear."
+    },
+    {
+     "step": 3,
+     "title": "Full decontamination",
+     "description": "The car is washed and decontaminated so the film goes onto a clean surface."
+    },
+    {
+     "step": 4,
+     "title": "Film cut and fitted panel by panel",
+     "description": "The film is cut and fitted one panel at a time."
+    },
+    {
+     "step": 5,
+     "title": "Final inspection",
+     "description": "Every panel is checked before the car is handed over."
+    },
+    {
+     "step": 6,
+     "title": "Handover with written warranty terms",
+     "description": "You receive the warranty terms in writing when you collect the car."
+    }
+   ],
+   "faq": [
+    {
+     "answer": "This package lists: Full body PPF coverage; Self-healing technology; 5-year warranty; Stone chip protection; UV protection; Hydrophobic coating. It is fitted to a SUV at our studio in Adugodi, Bangalore.",
+     "question": "What does P91 PPF Basic - SUV cover?"
+    },
+    {
+     "answer": "This package lists a 5-year warranty. Warranty on any job is the film manufacturer's, issued in writing at handover.",
+     "question": "What warranty comes with it?"
+    },
+    {
+     "answer": "The catalogue lists 2-3 days for this package at our Adugodi studio.",
+     "question": "How long does it take?"
+    },
+    {
+     "answer": "At our studio: 49, 13th Cross, Ayappa Garden, Adugodi, Bengaluru 560030. Call +91 74066 19191 if you need directions or want to check a slot.",
+     "question": "Where is the work done?"
+    },
+    {
+     "answer": "Paint protection film is a physical film that absorbs stone chips and washing marks. Ceramic coating is a liquid layer that adds gloss and repels water and dirt. Our guide \"PPF vs Ceramic Coating\" at /blog/ppf-vs-ceramic-coating-bangalore compares the two for Bangalore conditions.",
+     "question": "How is paint protection film different from ceramic coating?"
+    }
+   ],
+   "price": "70000.00",
+   "originalPrice": "95000.00",
+   "discountText": "50% OFF",
+   "duration": 4320,
+   "durationText": "2-3 days",
+   "images": [
+    "/attached_assets/services/p91-full-ppf-suv.webp"
+   ],
+   "metaTitle": "",
+   "metaDescription": "",
+   "isActive": true,
+   "maxBookingsPerSlot": 3,
+   "ctaText": "Book Now",
+   "urgencyText": "",
+   "guaranteeText": ""
+  },
+  {
+   "id": "ppf-sedan",
+   "slug": "ppf-sedan",
+   "title": "P91 PPF Basic - Sedan",
+   "description": "Complete Paint Protection Film coverage for sedan vehicles. Our premium PPF protects your car from stone chips, scratches, bird droppings, and UV damage while maintaining the original paint finish.",
+   "heroSubtitle": "Premium protection at half the price",
+   "whyChoose": "Paint protection film puts a clear urethane layer between your sedan and the road. The bonnet, bumper and mirror backs take the constant low-level impacts of city and highway driving, and the film absorbs them instead of the clearcoat. Light scratching from washing and drying collects in the film, so the panel underneath stays in the condition it was in when the film went on. The film is optically clear, so the colour and gloss you see are still your own paint. Factory paint is only original once; fitting film over it protects that finish rather than repairing it later.",
+   "whatIncluded": [
+    "Full body PPF coverage",
+    "Self-healing technology",
+    "5-year warranty",
+    "Stone chip protection",
+    "UV protection",
+    "Hydrophobic coating"
+   ],
+   "process": [
+    {
+     "step": 1,
+     "title": "Book online and bring the car to our Adugodi studio",
+     "description": "Choose your body type and book a slot on this page. The work is done at our studio in Adugodi, Bangalore."
+    },
+    {
+     "step": 2,
+     "title": "Paint inspection",
+     "description": "We inspect the paint before anything is fitted, so the starting condition is clear."
+    },
+    {
+     "step": 3,
+     "title": "Full decontamination",
+     "description": "The car is washed and decontaminated so the film goes onto a clean surface."
+    },
+    {
+     "step": 4,
+     "title": "Film cut and fitted panel by panel",
+     "description": "The film is cut and fitted one panel at a time."
+    },
+    {
+     "step": 5,
+     "title": "Final inspection",
+     "description": "Every panel is checked before the car is handed over."
+    },
+    {
+     "step": 6,
+     "title": "Handover with written warranty terms",
+     "description": "You receive the warranty terms in writing when you collect the car."
+    }
+   ],
+   "faq": [
+    {
+     "answer": "This package lists: Full body PPF coverage; Self-healing technology; 5-year warranty; Stone chip protection; UV protection; Hydrophobic coating. It is fitted to a sedan at our studio in Adugodi, Bangalore.",
+     "question": "What does P91 PPF Basic - Sedan cover?"
+    },
+    {
+     "answer": "This package lists a 5-year warranty. Warranty on any job is the film manufacturer's, issued in writing at handover.",
+     "question": "What warranty comes with it?"
+    },
+    {
+     "answer": "The catalogue lists 2-3 days for this package at our Adugodi studio.",
+     "question": "How long does it take?"
+    },
+    {
+     "answer": "At our studio: 49, 13th Cross, Ayappa Garden, Adugodi, Bengaluru 560030. Call +91 74066 19191 if you need directions or want to check a slot.",
+     "question": "Where is the work done?"
+    },
+    {
+     "answer": "Paint protection film is a physical film that absorbs stone chips and washing marks. Ceramic coating is a liquid layer that adds gloss and repels water and dirt. Our guide \"PPF vs Ceramic Coating\" at /blog/ppf-vs-ceramic-coating-bangalore compares the two for Bangalore conditions.",
+     "question": "How is paint protection film different from ceramic coating?"
+    }
+   ],
+   "price": "60000.00",
+   "originalPrice": "85000.00",
+   "discountText": "50% OFF",
+   "duration": 4320,
+   "durationText": "2-3 days",
+   "images": [
+    "/attached_assets/services/p91-full-ppf-sedan.webp"
+   ],
+   "metaTitle": "",
+   "metaDescription": "",
+   "isActive": true,
+   "maxBookingsPerSlot": 3,
+   "ctaText": "Book Now",
+   "urgencyText": "",
+   "guaranteeText": ""
+  },
+  {
+   "id": "c844422a-3312-4ee1-8e69-58a6b22ec283",
+   "slug": "ppf-premium-hatchback",
+   "title": "P91 PPF Premium - Hatchback",
+   "description": "Our premium-tier Paint Protection Film for hatchbacks, with a higher-grade film for tougher stone-chip and scratch resistance and a glossier finish than the Basic tier.",
+   "heroSubtitle": "Our top-tier film for maximum protection",
+   "whyChoose": "Our Premium PPF tier steps up from Basic with a higher-grade film for tougher stone-chip and scratch resistance, stronger self-healing, and a glossier, more durable finish — full-body coverage for your hatchback.",
+   "whatIncluded": [
+    "7-year warranty",
+    "Full body PPF coverage — premium-grade film",
+    "Enhanced self-healing technology",
+    "Stone chip and scratch protection",
+    "UV protection",
+    "Hydrophobic coating"
+   ],
+   "process": [
+    {
+     "step": 1,
+     "title": "Book online and bring the car to our Adugodi studio",
+     "description": "Choose your body type and book a slot on this page. The work is done at our studio in Adugodi, Bangalore."
+    },
+    {
+     "step": 2,
+     "title": "Paint inspection",
+     "description": "We inspect the paint before anything is fitted, so the starting condition is clear."
+    },
+    {
+     "step": 3,
+     "title": "Full decontamination",
+     "description": "The car is washed and decontaminated so the film goes onto a clean surface."
+    },
+    {
+     "step": 4,
+     "title": "Film cut and fitted panel by panel",
+     "description": "The film is cut and fitted one panel at a time."
+    },
+    {
+     "step": 5,
+     "title": "Final inspection",
+     "description": "Every panel is checked before the car is handed over."
+    },
+    {
+     "step": 6,
+     "title": "Handover with written warranty terms",
+     "description": "You receive the warranty terms in writing when you collect the car."
+    }
+   ],
+   "faq": [
+    {
+     "answer": "This package lists: 7-year warranty; Full body PPF coverage — premium-grade film; Enhanced self-healing technology; Stone chip and scratch protection; UV protection; Hydrophobic coating. It is fitted to a hatchback at our studio in Adugodi, Bangalore.",
+     "question": "What does P91 PPF Premium - Hatchback cover?"
+    },
+    {
+     "answer": "This package lists a 7-year warranty. Warranty on any job is the film manufacturer's, issued in writing at handover.",
+     "question": "What warranty comes with it?"
+    },
+    {
+     "answer": "The catalogue lists 2-3 days for this package at our Adugodi studio.",
+     "question": "How long does it take?"
+    },
+    {
+     "answer": "At our studio: 49, 13th Cross, Ayappa Garden, Adugodi, Bengaluru 560030. Call +91 74066 19191 if you need directions or want to check a slot.",
+     "question": "Where is the work done?"
+    },
+    {
+     "answer": "Paint protection film is a physical film that absorbs stone chips and washing marks. Ceramic coating is a liquid layer that adds gloss and repels water and dirt. Our guide \"PPF vs Ceramic Coating\" at /blog/ppf-vs-ceramic-coating-bangalore compares the two for Bangalore conditions.",
+     "question": "How is paint protection film different from ceramic coating?"
+    }
+   ],
+   "price": "70000.00",
+   "originalPrice": null,
+   "discountText": null,
+   "duration": 4320,
+   "durationText": "2-3 days",
+   "images": [
+    "/attached_assets/services/p91-full-ppf-hatchback.webp"
+   ],
+   "metaTitle": null,
+   "metaDescription": null,
+   "isActive": true,
+   "maxBookingsPerSlot": 3,
+   "ctaText": "Book Now",
+   "urgencyText": null,
+   "guaranteeText": null
+  },
+  {
+   "id": "33fdbbbb-bc25-4ad7-92c1-d7722a0cf5ae",
+   "slug": "ppf-premium-suv",
+   "title": "P91 PPF Premium - SUV",
+   "description": "Our premium-tier Paint Protection Film for SUVs, with a higher-grade film for tougher stone-chip and scratch resistance and a glossier finish than the Basic tier.",
+   "heroSubtitle": "Our top-tier film for maximum protection",
+   "whyChoose": "Our Premium PPF tier steps up from Basic with a higher-grade film for tougher stone-chip and scratch resistance, stronger self-healing, and a glossier, more durable finish — full-body coverage for your SUV.",
+   "whatIncluded": [
+    "7-year warranty",
+    "Full body PPF coverage — premium-grade film",
+    "Enhanced self-healing technology",
+    "Stone chip and scratch protection",
+    "UV protection",
+    "Hydrophobic coating"
+   ],
+   "process": [
+    {
+     "step": 1,
+     "title": "Book online and bring the car to our Adugodi studio",
+     "description": "Choose your body type and book a slot on this page. The work is done at our studio in Adugodi, Bangalore."
+    },
+    {
+     "step": 2,
+     "title": "Paint inspection",
+     "description": "We inspect the paint before anything is fitted, so the starting condition is clear."
+    },
+    {
+     "step": 3,
+     "title": "Full decontamination",
+     "description": "The car is washed and decontaminated so the film goes onto a clean surface."
+    },
+    {
+     "step": 4,
+     "title": "Film cut and fitted panel by panel",
+     "description": "The film is cut and fitted one panel at a time."
+    },
+    {
+     "step": 5,
+     "title": "Final inspection",
+     "description": "Every panel is checked before the car is handed over."
+    },
+    {
+     "step": 6,
+     "title": "Handover with written warranty terms",
+     "description": "You receive the warranty terms in writing when you collect the car."
+    }
+   ],
+   "faq": [
+    {
+     "answer": "This package lists: 7-year warranty; Full body PPF coverage — premium-grade film; Enhanced self-healing technology; Stone chip and scratch protection; UV protection; Hydrophobic coating. It is fitted to a SUV at our studio in Adugodi, Bangalore.",
+     "question": "What does P91 PPF Premium - SUV cover?"
+    },
+    {
+     "answer": "This package lists a 7-year warranty. Warranty on any job is the film manufacturer's, issued in writing at handover.",
+     "question": "What warranty comes with it?"
+    },
+    {
+     "answer": "The catalogue lists 2-3 days for this package at our Adugodi studio.",
+     "question": "How long does it take?"
+    },
+    {
+     "answer": "At our studio: 49, 13th Cross, Ayappa Garden, Adugodi, Bengaluru 560030. Call +91 74066 19191 if you need directions or want to check a slot.",
+     "question": "Where is the work done?"
+    },
+    {
+     "answer": "Paint protection film is a physical film that absorbs stone chips and washing marks. Ceramic coating is a liquid layer that adds gloss and repels water and dirt. Our guide \"PPF vs Ceramic Coating\" at /blog/ppf-vs-ceramic-coating-bangalore compares the two for Bangalore conditions.",
+     "question": "How is paint protection film different from ceramic coating?"
+    }
+   ],
+   "price": "90000.00",
+   "originalPrice": null,
+   "discountText": null,
+   "duration": 4320,
+   "durationText": "2-3 days",
+   "images": [
+    "/attached_assets/services/p91-full-ppf-suv.webp"
+   ],
+   "metaTitle": null,
+   "metaDescription": null,
+   "isActive": true,
+   "maxBookingsPerSlot": 3,
+   "ctaText": "Book Now",
+   "urgencyText": null,
+   "guaranteeText": null
+  },
+  {
+   "id": "febc9277-a176-4a73-ab3b-170c6cc8e25e",
+   "slug": "ppf-premium-sedan",
+   "title": "P91 PPF Premium - Sedan",
+   "description": "Our premium-tier Paint Protection Film for sedans, with a higher-grade film for tougher stone-chip and scratch resistance and a glossier finish than the Basic tier.",
+   "heroSubtitle": "Our top-tier film for maximum protection",
+   "whyChoose": "Our Premium PPF tier steps up from Basic with a higher-grade film for tougher stone-chip and scratch resistance, stronger self-healing, and a glossier, more durable finish — full-body coverage for your sedan.",
+   "whatIncluded": [
+    "7-year warranty",
+    "Full body PPF coverage — premium-grade film",
+    "Enhanced self-healing technology",
+    "Stone chip and scratch protection",
+    "UV protection",
+    "Hydrophobic coating"
+   ],
+   "process": [
+    {
+     "step": 1,
+     "title": "Book online and bring the car to our Adugodi studio",
+     "description": "Choose your body type and book a slot on this page. The work is done at our studio in Adugodi, Bangalore."
+    },
+    {
+     "step": 2,
+     "title": "Paint inspection",
+     "description": "We inspect the paint before anything is fitted, so the starting condition is clear."
+    },
+    {
+     "step": 3,
+     "title": "Full decontamination",
+     "description": "The car is washed and decontaminated so the film goes onto a clean surface."
+    },
+    {
+     "step": 4,
+     "title": "Film cut and fitted panel by panel",
+     "description": "The film is cut and fitted one panel at a time."
+    },
+    {
+     "step": 5,
+     "title": "Final inspection",
+     "description": "Every panel is checked before the car is handed over."
+    },
+    {
+     "step": 6,
+     "title": "Handover with written warranty terms",
+     "description": "You receive the warranty terms in writing when you collect the car."
+    }
+   ],
+   "faq": [
+    {
+     "answer": "This package lists: 7-year warranty; Full body PPF coverage — premium-grade film; Enhanced self-healing technology; Stone chip and scratch protection; UV protection; Hydrophobic coating. It is fitted to a sedan at our studio in Adugodi, Bangalore.",
+     "question": "What does P91 PPF Premium - Sedan cover?"
+    },
+    {
+     "answer": "This package lists a 7-year warranty. Warranty on any job is the film manufacturer's, issued in writing at handover.",
+     "question": "What warranty comes with it?"
+    },
+    {
+     "answer": "The catalogue lists 2-3 days for this package at our Adugodi studio.",
+     "question": "How long does it take?"
+    },
+    {
+     "answer": "At our studio: 49, 13th Cross, Ayappa Garden, Adugodi, Bengaluru 560030. Call +91 74066 19191 if you need directions or want to check a slot.",
+     "question": "Where is the work done?"
+    },
+    {
+     "answer": "Paint protection film is a physical film that absorbs stone chips and washing marks. Ceramic coating is a liquid layer that adds gloss and repels water and dirt. Our guide \"PPF vs Ceramic Coating\" at /blog/ppf-vs-ceramic-coating-bangalore compares the two for Bangalore conditions.",
+     "question": "How is paint protection film different from ceramic coating?"
+    }
+   ],
+   "price": "80000.00",
+   "originalPrice": null,
+   "discountText": null,
+   "duration": 4320,
+   "durationText": "2-3 days",
+   "images": [
+    "/attached_assets/services/p91-full-ppf-sedan.webp"
+   ],
+   "metaTitle": null,
+   "metaDescription": null,
+   "isActive": true,
+   "maxBookingsPerSlot": 3,
+   "ctaText": "Book Now",
+   "urgencyText": null,
+   "guaranteeText": null
+  },
+  {
+   "id": "a2c754b1-fc07-48e0-9053-93048b010845",
+   "slug": "premium-car-wash-special",
+   "title": "Premium Car Wash Special",
+   "description": "Professional car wash service that provides thorough exterior cleaning with premium products, leaving your vehicle spotless and protected. Best value car wash in Bangalore!",
+   "heroSubtitle": "",
+   "whyChoose": "Get your car professionally washed with premium products and techniques. Our thorough wash process ensures every inch of your vehicle is clean and protected, offering incredible value at just ₹599.",
+   "whatIncluded": [
+    "Pre-wash foam application",
+    "Hand wash with premium soap",
+    "Wheel and tire cleaning",
+    "Undercarriage rinse",
+    "Chamois drying",
+    "Window cleaning inside and out",
+    "Quick wax protection",
+    "Tire shine application"
+   ],
+   "process": [],
+   "faq": [],
+   "price": "999.00",
+   "originalPrice": "1800.00",
+   "discountText": "",
+   "duration": 120,
+   "durationText": null,
+   "images": [
+    "https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=600"
+   ],
+   "metaTitle": "",
+   "metaDescription": "",
+   "isActive": true,
+   "maxBookingsPerSlot": 3,
+   "ctaText": "Book Now",
+   "urgencyText": "",
+   "guaranteeText": ""
+  },
+  {
+   "id": "c2517260-3e7e-4de1-9886-542fb5d7df8f",
+   "slug": "windshield-glass-coating-new",
+   "title": "Windshield Glass Coating",
+   "description": "Premium glass coating service available for windshield only (₹1,999) or upgrade to full car glass surfaces (₹2,499). Provides superior water repellency, enhanced visibility, and long-lasting protection. **IMPORTANT: Vehicle must be kept at our studio for 24 hours for proper curing.**",
+   "heroSubtitle": null,
+   "whyChoose": "Professional glass coating that creates an invisible protective layer on your windshield. Experience crystal-clear visibility in all weather conditions with water beading off effortlessly. Full car glass coating available for ₹1,999.",
+   "whatIncluded": [
+    "Windshield glass coating application",
+    "Superior water repellency",
+    "Enhanced visibility in rain",
+    "Long-lasting protection (up to 12 months)",
+    "Easy maintenance",
+    "UV protection",
+    "24-hour studio stay required for proper curing",
+    "Option to upgrade to full car glass coating for ₹1,999"
+   ],
+   "process": null,
+   "faq": [
+    {
+     "answer": "Our premium coating lasts 6-12 months depending on usage and maintenance.",
+     "question": "How long does glass coating last?"
+    },
+    {
+     "answer": "The ceramic coating requires a full 24-hour curing period in our controlled studio environment to achieve maximum durability and water repellency. This ensures the coating bonds properly to the glass surface for long-lasting protection.",
+     "question": "Why does my vehicle need to stay 24 hours?"
+    },
+    {
+     "answer": "No, the 24-hour curing time is essential for coating performance. Early pickup would compromise the coating quality and effectiveness.",
+     "question": "Can I pick up my vehicle earlier?"
+    },
+    {
+     "answer": "Yes, suitable for windshields, side windows, and mirrors. Full car glass coating available for ₹1,999.",
+     "question": "Does it work on all types of glass?"
+    },
+    {
+     "answer": "We recommend booking only when you can spare your vehicle for 24 hours. We provide advance booking to help you plan accordingly.",
+     "question": "What if I need my car urgently?"
+    }
+   ],
+   "price": "1999.00",
+   "originalPrice": "4000.00",
+   "discountText": null,
+   "duration": 1440,
+   "durationText": "36-48 hrs",
+   "images": [
+    "/attached_assets/services/windshield-glass-coating.webp"
+   ],
+   "metaTitle": null,
+   "metaDescription": null,
+   "isActive": true,
+   "maxBookingsPerSlot": 3,
+   "ctaText": "Book Now",
+   "urgencyText": "Book in advance - 24-hour studio stay required",
+   "guaranteeText": "Professional coating with 24-hour curing process ensures maximum water repellency and durability"
+  },
+  {
+   "id": "f4609691-75b1-4d3c-a4e0-641fdf4a4400",
+   "slug": "windshield-glass-polishing",
+   "title": "Windshield Glass Polishing",
+   "description": "Professional glass polishing service available for windshield only (₹1,699) or upgrade to full car glass surfaces (₹1,999). Removes water spots, scratches, and restores crystal-clear visibility.",
+   "heroSubtitle": "Restore crystal-clear visibility by removing water spots, scratches, and haze from your windshield",
+   "whyChoose": "Professional glass polishing that removes water spots, light scratches, and haze from your windshield. Experience restored crystal-clear visibility without the need for coating or extended waiting times.",
+   "whatIncluded": [
+    "Professional windshield glass polishing",
+    "Removes water spots and light scratches",
+    "Restores crystal-clear visibility",
+    "Enhanced optical clarity",
+    "No curing time required",
+    "Same-day service available",
+    "Option to upgrade to full car glass polishing for ₹1,999"
+   ],
+   "process": null,
+   "faq": [
+    {
+     "answer": "Glass polishing typically takes 2 hours to complete and you can drive away immediately after service.",
+     "question": "How long does glass polishing take?"
+    },
+    {
+     "answer": "Our polishing removes water spots, light scratches, haze, and mineral deposits that obstruct clear vision.",
+     "question": "What does glass polishing remove?"
+    },
+    {
+     "answer": "Yes, polishing restores clarity by removing imperfections, while coating adds a protective layer. Polishing is quicker with no curing time needed.",
+     "question": "Is this different from glass coating?"
+    },
+    {
+     "answer": "Yes, full car glass polishing is available for ₹1,399 and includes all windows and mirrors.",
+     "question": "Can I upgrade to full car glass polishing?"
+    },
+    {
+     "answer": "No waiting required - you can drive away immediately after the polishing is complete.",
+     "question": "Do I need to wait after polishing?"
+    }
+   ],
+   "price": "1699.00",
+   "originalPrice": "3000.00",
+   "discountText": null,
+   "duration": 240,
+   "durationText": null,
+   "images": [
+    "/attached_assets/services/windshield-glass-polishing.webp"
+   ],
+   "metaTitle": "Windshield Glass Polishing Service - Crystal Clear Results | P91 Car Care",
+   "metaDescription": "Professional windshield glass polishing service in Bangalore. Removes water spots, scratches, and haze. Same-day service available. Book today!",
+   "isActive": true,
+   "maxBookingsPerSlot": 3,
+   "ctaText": "Book Now",
+   "urgencyText": "Same-day service available - no waiting required",
+   "guaranteeText": "Professional glass polishing with immediate results and crystal-clear visibility"
+  }
+ ]
+}

@@ -3,6 +3,7 @@ import { Clock, ArrowRight } from "lucide-react";
 import { ImageWithFallback } from "@/components/image-with-fallback";
 import { resolveServiceImage } from "@p91/content/canonical-services";
 import { formatServiceTime } from "@p91/content/service-time";
+import { withoutPublicPrices } from "@p91/content/public-price-scrub";
 import { deriveCategory } from "@p91/content/service-taxonomy";
 import { CARD_IMAGE_HIDDEN, ILLUSTRATIVE_SLUGS } from "@/lib/real-service-images";
 import ParallaxFrame from "@/components/redesign/parallax-frame";
@@ -90,7 +91,7 @@ export default function ServiceCard({ service }: ServiceCardProps) {
             </p>
           )}
           <p className="sv-desc line-clamp-2" data-testid={`text-description-${service.id}`}>
-            {service.description}
+            {withoutPublicPrices({ slug: service.slug, description: service.description }).description}
           </p>
           <div className="sv-foot">
             {/* No price on the card (owner rule, 26 Nov 2026): it links to the service page instead. */}

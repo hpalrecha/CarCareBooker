@@ -75,8 +75,7 @@ export default function Services() {
             <p className="ed-label">Services</p>
             <h1 className="sv-title">All Services</h1>
             <p className="sv-lede">
-              Pick your vehicle and what it needs. Prices and availability are live,
-              the same figures you will see at checkout.
+              Pick your vehicle and what it needs. Quotations depend on the vehicle, the coverage, the material, the condition of the car and the work required, so contact our team for a vehicle-specific recommendation.
             </p>
           </header>
 
@@ -129,7 +128,7 @@ export default function Services() {
           <div className="sv-hub" data-testid="section-service-guides">
             {[
               { title: "Service guides", links: SERVICE_GUIDE_LINKS },
-              { title: "Prices and booking", links: SERVICE_PRICE_LINKS },
+              { title: "Quotes and booking", links: SERVICE_PRICE_LINKS },
             ].map((group) => (
               <div key={group.title} className="sv-hub-col">
                 <h3 className="sv-hub-title">{group.title}</h3>

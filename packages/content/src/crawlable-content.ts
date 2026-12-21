@@ -18,6 +18,7 @@ import { HOME_FAQS, HOME_FAQ_HEADING, HOME_ABOUT_H2 } from "./home-faq";
 import { relatedLinksFor, type RelatedLink } from "./service-related-links";
 import { formatServiceTime } from "./service-time";
 import { withCeramicTiming } from "./ceramic-timing";
+import { withoutPublicPrices } from "./public-price-scrub";
 import { buildPpfPackages, studioTimeLine, type PpfCatalogueRow } from "./ppf-packages";
 import { displayableIncludes, displayableFaqs, generalPackageFaqs, isWithheldClaim } from "./withheld-claims";
 import { WARRANTY_BATCH_LINE, WARRANTY_HANDOVER_LINE, neutraliseWarrantyIssuer } from "./warranty-wording";
@@ -603,7 +604,7 @@ const cleanItem = (item: string) => String(item).replace(/^\s*[✓✔]\s*/, "").
  * the live offer state and could disagree with checkout.
  */
 export function servicePageContent(rawService: CrawlableService): string {
-  const service = withCeramicTiming(rawService);
+  const service = withoutPublicPrices(withCeramicTiming(rawService));
   const title = String(service.title || "").trim();
   // Owner rule (26 Nov 2026): no price on any public page, so the record's price is not printed.
   const included = Array.from(new Set((service.whatIncluded || []).map(cleanItem).filter(Boolean)));
@@ -649,7 +650,7 @@ export function servicePageContent(rawService: CrawlableService): string {
  * and no price (it loads live). Returns "" when the record has nothing to add.
  */
 export function landingServiceExtras(rawService: CrawlableService, opts: { general?: boolean } = {}): string {
-  const service = withCeramicTiming(rawService);
+  const service = withoutPublicPrices(withCeramicTiming(rawService));
   const title = String(service.title || "").trim();
   // general: the page sells several packages (/ppf). Its default row is one package (the hatchback), so that row's
   // "Why <package>", includes list and process are left out, and only the FAQs true of every package are kept.
@@ -723,7 +724,7 @@ export function servicesListContent(page: StaticSeoPage, services: CrawlableServ
   const items = services
     .filter((s) => s.slug && String(s.title || "").trim())
     .map((s) => {
-      const blurb = String(s.description || "").trim();
+      const blurb = String(withoutPublicPrices({ slug: s.slug, description: String(s.description || "").trim() }).description || "");
       return `<li><a href="/service/${e(s.slug)}" style="color:#4ade80">${e(String(s.title).trim())}</a>${blurb ? `<p>${e(blurb)}</p>` : ""}</li>`;
     })
     .join("");
@@ -732,7 +733,7 @@ export function servicesListContent(page: StaticSeoPage, services: CrawlableServ
       (page.lede ? p(page.lede) : "") +
       (items ? `<ul>${items}</ul>` : "") +
       hubLinkSection("Service guides", SERVICE_GUIDE_LINKS) +
-      hubLinkSection("Prices and booking", SERVICE_PRICE_LINKS) +
+      hubLinkSection("Quotes and booking", SERVICE_PRICE_LINKS) +
       howItWorksContent() +
       visitStudioContent(),
   );

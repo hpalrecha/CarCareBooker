@@ -19,6 +19,7 @@ import { useBookingOffer } from "@/hooks/use-booking-offer";
 import { deriveCategory, deriveVehicle } from "@p91/content/service-taxonomy";
 import { formatServiceTime } from "@p91/content/service-time";
 import { withCeramicTiming } from "@p91/content/ceramic-timing";
+import { withoutPublicPrices } from "@p91/content/public-price-scrub";
 import { relatedLinksFor } from "@p91/content/service-related-links";
 import { serviceSeoTitle, serviceSeoDescription, serviceStructuredData } from "@p91/content/service-seo";
 import { useHeroVideoGate } from "@/hooks/use-hero-video";
@@ -350,7 +351,8 @@ export default function ServiceLanding() {
   // data either way — same price, same booking — only the wait is gone.
   const listed = allServices?.find((s) => s.slug === slug) as unknown as Service | undefined;
   // Confirmed ceramic studio time over the row's stale FAQ answer (lib/ceramic-timing.ts); other rows pass through.
-  const service = withCeramicTiming(fetched ?? listed) ?? undefined;
+  // No rupee amount in the public text (lib/public-price-scrub.ts); the price field itself is untouched.
+  const service = withoutPublicPrices(withCeramicTiming(fetched ?? listed)) ?? undefined;
   const isLoading = !service && fetching;
 
   // Deep link from the chat widget's "Book this slot" button (?date=&time=), or any other

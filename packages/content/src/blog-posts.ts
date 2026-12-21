@@ -626,8 +626,8 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "cta",
         text:
-          "Bring the car in and we will tell you which panels on YOUR car are actually taking damage, and quote only those. Live prices for hatchback, sedan and SUV are on the PPF page.",
-        label: "See PPF prices",
+          "Bring the car in and we will tell you which panels on YOUR car are actually taking damage, and quote only those. Contact the team for a quote for your hatchback, sedan or SUV.",
+        label: "Get a PPF quote",
       },
 
       { type: "h2", text: "Why PPF and ceramic are quoted together" },
@@ -661,7 +661,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "p",
         text:
-          "Prices at P91 are by body type (hatchback, sedan and SUV) for both partial and full coverage. Pick your body type on the [PPF page](/ppf) and the live price for that combination is shown before you book.",
+          "Quotes at P91 depend on body type (hatchback, sedan and SUV), the coverage you choose and the film. Pick your body type on the [PPF page](/ppf) and request a quote for that combination.",
       },
     ],
   },

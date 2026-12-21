@@ -17,7 +17,7 @@ export const SERVICE_GUIDE_LINKS: HubLink[] = [
 ];
 
 export const SERVICE_PRICE_LINKS: HubLink[] = [
-  { href: "/ppf", label: "Car PPF price in Bangalore", note: "Hatchback, sedan and SUV packages with live prices." },
-  { href: "/ceramic-coating/car", label: "Car ceramic coating price", note: "The 1-year coating for cars, with live price." },
+  { href: "/ppf", label: "Car PPF price in Bangalore", note: "Hatchback, sedan and SUV packages. Get a vehicle-specific quote." },
+  { href: "/ceramic-coating/car", label: "Car ceramic coating price", note: "The 1-year coating for cars. Get a vehicle-specific quote." },
   { href: "/ceramic-coating/bike", label: "Bike ceramic coating price", note: "The 1-year coating for motorcycles." },
 ];

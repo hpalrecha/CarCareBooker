@@ -22,6 +22,7 @@ import { neutraliseWarrantyIssuer } from "./warranty-wording";
  */
 
 import { withCeramicTiming } from "./ceramic-timing";
+import { withoutPublicPrices, stripDiscountClaims } from "./public-price-scrub";
 import { NEW_SITE_LIVE, serviceCanonicalPath } from "./canonical-overrides";
 
 export interface ServiceSeoInput {
@@ -44,9 +45,11 @@ export const TITLE_MAX = 60;
  * Protection | P91 Car Care Bangalore") and were being truncated mid-phrase. The database
  * rows are not modified.
  */
-export function serviceSeoTitle(service: ServiceSeoInput): string {
+export function serviceSeoTitle(rawService: ServiceSeoInput): string {
+  // No rupee amount in a public title (owner rule): the row still carries one in some metaTitles.
+  const service = withoutPublicPrices(rawService);
   const name = String(service.title || "").trim();
-  const custom = String(service.metaTitle || "").trim();
+  const custom = stripDiscountClaims(String(service.metaTitle || "").trim());
   if (custom && custom.length <= TITLE_MAX) return custom;
   const generated = `${name} in Bangalore | P91 Car Care`;
   return generated.length <= TITLE_MAX ? generated : `${name} | P91 Car Care`;
@@ -103,8 +106,10 @@ export function dropDanglingWords(text: string): string {
  * characters, so without this Google truncated every one mid-sentence and the location
  * never appeared.
  */
-export function serviceSeoDescription(service: ServiceSeoInput): string {
-  const base = String(service.metaDescription || service.description || "").trim();
+export function serviceSeoDescription(rawService: ServiceSeoInput): string {
+  const service = withoutPublicPrices(rawService);
+  // An old campaign percentage ("(50% off)") is not an approved public claim, so metadata does not repeat it.
+  const base = stripDiscountClaims(String(service.metaDescription || service.description || "").trim());
   if (!base) return base;
   const named = /adugodi/i.test(base);
   const room = named ? SNIPPET_MAX : SNIPPET_MAX - PLACE.length;
@@ -130,7 +135,7 @@ export function serviceStructuredData(
   { origin, businessHours }: { origin: string; businessHours?: BusinessHour[] },
 ): Record<string, unknown>[] {
   // Confirmed ceramic studio time (lib/ceramic-timing.ts), so the FAQPage agrees with the page.
-  const service = withCeramicTiming(rawService);
+  const service = withoutPublicPrices(withCeramicTiming(rawService));
   const business = localBusinessSchema({ origin, businessHours });
   const images = Array.isArray(service.images) ? service.images : [];
   const raw = typeof images[0] === "string" && images[0].trim() ? (images[0] as string) : null;
