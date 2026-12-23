@@ -116,11 +116,16 @@ export const BRAND_PAGES: BrandPage[] = [
       "P91 Premium PPF is P91 Car Care's own paint protection film line, fitted at the Adugodi studio in Basic, Premium and Partial packages for hatchbacks, sedans and SUVs.",
     about: [
       "P91 Premium PPF is P91 Car Care's own paint protection film line. It is fitted at our Adugodi studio, and it is the film behind the P91 PPF packages.",
-      "The packages are Basic, Premium and Partial, each priced for hatchbacks, sedans and SUVs. Current prices and what each one includes are on the PPF page, and the same figures apply when you book.",
+      "P91 Premium PPF is the name of the film line. Basic, Premium and Partial are package names: the options you choose between on the PPF page, for hatchbacks, sedans and SUVs.",
+      "How a job runs: the paint is inspected and the car fully decontaminated before anything is fitted. The film is cut and fitted panel by panel. After a final inspection, the car is handed over with the written warranty terms.",
+      "What each package includes is on the PPF page. Contact our team for a vehicle-specific quote.",
     ],
     fits: [
       { name: "Full-body PPF packages", note: "Basic and Premium, for hatchbacks, sedans and SUVs.", href: "/ppf" },
       { name: "Partial PPF packages", note: "The panels that take the most impacts.", href: "/services/paint-protection-film-bangalore" },
+      { name: "Guide: how much PPF your car needs", note: "Full-body film is not the default answer. Coverage is a decision about where damage actually lands.", href: "/blog/how-much-ppf-does-your-car-need" },
+      { name: "Guide: PPF vs ceramic coating", note: "Which one your car actually needs.", href: "/blog/ppf-vs-ceramic-coating-bangalore" },
+      { name: "Guide: what to ask a PPF installer", note: "What to ask instead of trusting a country-of-origin label.", href: "/blog/is-your-ppf-really-made-in-usa" },
     ],
     benefits: [
       { title: "Stone chips hit the film", body: "The bonnet, bumper and mirror backs take low-level impacts on the film instead of the clearcoat." },
@@ -128,10 +133,10 @@ export const BRAND_PAGES: BrandPage[] = [
       { title: "Fitted in the studio", body: "Fitted by our team, with written warranty terms provided at handover." },
     ],
     images: [
-      { src: `${G}p91-lux-range-rover-evoque.webp`, alt: "A white Range Rover Evoque in the P91 studio, protected with P91 Premium PPF", caption: "Range Rover Evoque · P91 Premium PPF" },
-      { src: `${G}p91-lux-mg-comet-ev.webp`, alt: "A teal MG Comet EV with a P91 Car Care plate in the P91 studio, fitted with full-body PPF", caption: "MG Comet EV · full-body PPF" },
-      { src: `${G}p91-lux-maruti-swift.webp`, alt: "A red Maruti Swift with a P91 Car Care plate in the P91 studio, after P91 PPF", caption: "Maruti Swift · P91 PPF" },
-      { src: `${G}p91-ppf-fitting.webp`, alt: "A P91 technician fitting clear paint protection film on the rear door of a black car", caption: "Film fitting" },
+      { src: `${G}p91-lux-range-rover-evoque.webp`, alt: "A white Range Rover Evoque parked head-on in the P91 studio under linear ceiling lights, with a P91 Car Care plate and the P91 logo on the wall behind it", caption: "Range Rover Evoque · P91 Premium PPF" },
+      { src: `${G}p91-lux-mg-comet-ev.webp`, alt: "A teal MG Comet EV parked head-on in the P91 studio, with a P91 Car Care plate and the P91 logo on the wall behind it", caption: "MG Comet EV · full-body PPF" },
+      { src: `${G}p91-lux-maruti-swift.webp`, alt: "A red Maruti Swift with a black roof parked at an angle in the P91 studio, with a P91 Car Care plate on the front bumper", caption: "Maruti Swift · P91 PPF" },
+      { src: `${G}p91-ppf-fitting.webp`, alt: "A technician leaning in to work clear film onto the rear door area of a black car, with the film still lifted and creased at the edges", caption: "Film fitting" },
     ],
     book: { label: "See P91 PPF packages", href: "/services/paint-protection-film-bangalore" },
   },
