@@ -9,6 +9,7 @@ import { PRODUCT_BRANDS, SERVICES_COLUMNS, resourcesGuideLinks } from "./nav-men
 import { BLOG_POSTS, BLOG_INDEX_H1, BLOG_INDEX_INTRO, BLOG_INDEX_TOPICS_HEADING, BLOG_INDEX_TOPICS, BLOG_INDEX_CLOSING } from "./blog-posts";
 import { HOME_PACKAGE_LINKS } from "./home-package-links";
 import { SERVICE_GUIDE_LINKS, SERVICE_PRICE_LINKS, type HubLink } from "./service-hub-links";
+import { SERVICES_CHOOSE } from "./services-choose";
 import { hubOptionLinks } from "./hub-option-links";
 import { STUDIO_PHOTOS, REEL_CAPTIONS } from "./gallery-photos";
 import {
@@ -734,8 +735,20 @@ export function servicesListContent(page: StaticSeoPage, services: CrawlableServ
       (items ? `<ul>${items}</ul>` : "") +
       hubLinkSection("Service guides", SERVICE_GUIDE_LINKS) +
       hubLinkSection("Quotes and booking", SERVICE_PRICE_LINKS) +
+      servicesChooseContent() +
       howItWorksContent() +
       visitStudioContent(),
+  );
+}
+
+/** "Not sure where to start?" on /services: the same list services.tsx renders (services-choose.ts). */
+function servicesChooseContent(): string {
+  const c = SERVICES_CHOOSE;
+  return (
+    h2(c.heading) +
+    p(c.intro) +
+    `<ul>${c.items.map((i) => `<li>${e(i.need)}: <a href="${e(i.href)}" style="color:#4ade80">${e(i.label)}</a></li>`).join("")}</ul>` +
+    `<p>${e(c.contact.before)}<a href="${e(c.contact.link.href)}" style="color:#4ade80">${e(c.contact.link.label)}</a>${e(c.contact.after)}</p>`
   );
 }
 

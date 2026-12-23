@@ -8,6 +8,7 @@ import { type ServiceRecord } from "@p91/content/canonical-services";
 import { SERVICES_SEO } from "@p91/content/static-seo";
 import { groupPpf } from "@/lib/ppf-groups";
 import { SERVICE_GUIDE_LINKS, SERVICE_PRICE_LINKS } from "@p91/content/service-hub-links";
+import { SERVICES_CHOOSE } from "@p91/content/services-choose";
 import { Link } from "wouter";
 import { HowItWorks, VisitStudio } from "@/components/redesign/studio-sections";
 
@@ -143,6 +144,28 @@ export default function Services() {
               </div>
             ))}
           </div>
+
+          {/* Plain-language pointer to the right guide. Same list as the prerendered HTML (content/services-choose.ts). */}
+          <section
+            aria-labelledby="services-choose-title"
+            data-testid="section-service-choose"
+            style={{ marginTop: 40, paddingTop: 32, borderTop: "1px solid var(--medium-gray)" }}
+          >
+            <h2 id="services-choose-title" className="sv-hub-title">{SERVICES_CHOOSE.heading}</h2>
+            <p className="sv-hub-note" style={{ marginBottom: 12 }}>{SERVICES_CHOOSE.intro}</p>
+            <ul className="sv-hub-list">
+              {SERVICES_CHOOSE.items.map((item) => (
+                <li key={item.href}>
+                  {item.need}: <Link href={item.href} className="ed-link">{item.label}</Link>
+                </li>
+              ))}
+            </ul>
+            <p className="sv-hub-note" style={{ marginTop: 12 }}>
+              {SERVICES_CHOOSE.contact.before}
+              <Link href={SERVICES_CHOOSE.contact.link.href} className="ed-link">{SERVICES_CHOOSE.contact.link.label}</Link>
+              {SERVICES_CHOOSE.contact.after}
+            </p>
+          </section>
         </div>
       </section>
       <HowItWorks id={"how-it-works"} />
