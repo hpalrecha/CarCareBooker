@@ -12,6 +12,7 @@ import crypto from "crypto";
 import { storage } from "./storage";
 import { buildLlmsTxt } from "../../../packages/content/src/llms-txt";
 import { isConsolidatedServiceSlug } from "../../../packages/content/src/canonical-overrides";
+import { LEGACY_REDIRECTS } from "../../../packages/content/src/legacy-redirects";
 import { SlotFullError } from "./storage";
 import { authenticateAdmin, hashPassword, comparePassword } from "./middleware/auth";
 import { createPaymentOrder, verifyPaymentSignature } from "./services/payment";
@@ -415,6 +416,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get(/^\/index\.html$/i, (_req, res) => {
     res.redirect(301, "/");
   });
+  // Former URLs that returned 404 (23 Dec 2026), each sent to the page that replaced it. The list, and the rules it
+  // follows (one hop, live destination, no chains), is packages/content/src/legacy-redirects.ts. The query string is
+  // kept so campaign and tracking parameters survive the redirect.
+  for (const [from, to] of LEGACY_REDIRECTS) {
+    app.get(from, (req, res) => {
+      const q = req.originalUrl.indexOf("?");
+      res.redirect(301, q === -1 ? to : to + req.originalUrl.slice(q));
+    });
+  }
 
   // sitemap.xml — generated from the live active-service rows rather than a checked-in
   // file, so a service added or deactivated in the admin panel is reflected without a

@@ -1,6 +1,10 @@
 import type { Request, Response, NextFunction } from "express";
 import { isSpamProductPath } from "../lib/spam-paths";
 import { sendGone } from "../lib/gone-response";
+import { LEGACY_REDIRECTS } from "../../../../packages/content/src/legacy-redirects";
+
+// Former URLs that now 301 to their replacement (packages/content/src/legacy-redirects.ts). Keyed by lower-case path.
+const LEGACY_TARGETS = new Map(LEGACY_REDIRECTS.map(([from, to]) => [from.toLowerCase(), to]));
 
 // Canonical URLs in this site have no trailing slash (sitemap, <link rel="canonical">). The app
 // used to answer /services/ and /services identically at 200, so every page had two live URLs.
@@ -17,6 +21,8 @@ import { sendGone } from "../lib/gone-response";
 // - Leading slashes are collapsed to one. "//evil.com/" must not become the Location
 //   "//evil.com", which a browser reads as a protocol-relative URL to another host.
 // - Only the path is rewritten; the query string is preserved.
+// - A slash variant of a former URL (e.g. "/service/glass-coating/") goes straight to that URL's replacement, so the
+//   slash and the legacy redirect do not become two hops. The routes in routes.ts answer the no-slash form.
 export function stripTrailingSlash(req: Request, res: Response, next: NextFunction) {
   if (req.method !== "GET" && req.method !== "HEAD") return next();
 
@@ -33,6 +39,9 @@ export function stripTrailingSlash(req: Request, res: Response, next: NextFuncti
   if (cleanPath === "" || cleanPath === "/") return hasExtraLeadingSlash ? res.redirect(301, "/" + query) : next();
 
   if (isSpamProductPath(cleanPath)) return sendGone(res);
+
+  const legacyTarget = LEGACY_TARGETS.get(cleanPath.toLowerCase());
+  if (legacyTarget) return res.redirect(301, legacyTarget + query);
 
   return res.redirect(301, cleanPath + query);
 }
