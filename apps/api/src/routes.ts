@@ -4,6 +4,7 @@ import { SITEMAP_LASTMOD, serviceItemLastmod } from "../../../packages/content/s
 import { createServer, type Server } from "http";
 import session from "express-session";
 import connectPg from "connect-pg-simple";
+import { nightPaused, nightPauseEnabled } from "./night-pause";
 import express from "express";
 import multer from "multer";
 import path from "path";
@@ -222,13 +223,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Session configuration
   const pgStore = connectPg(session);
+  const sessionStore = new pgStore({
+    conString: process.env.DATABASE_URL,
+    createTableIfMissing: false,
+    tableName: "sessions",
+    // With the night pause on, the timer below does the cleanup instead.
+    ...(nightPauseEnabled() ? { pruneSessionInterval: false as const } : {}),
+  });
+  if (nightPauseEnabled()) {
+    // Same 15-minute cadence as the library default.
+    setInterval(() => { if (!nightPaused()) sessionStore.pruneSessions(); }, 15 * 60_000).unref();
+  }
   app.use(
     session({
-      store: new pgStore({
-        conString: process.env.DATABASE_URL,
-        createTableIfMissing: false,
-        tableName: "sessions",
-      }),
+      store: sessionStore,
       secret: sessionSecret || "dev-only-insecure-secret",
       resave: false,
       saveUninitialized: false,
